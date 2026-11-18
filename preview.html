@@ -1,32 +1,36 @@
+<!-- PENDING-REVIEW -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Día de pierna · GTML</title>
-  <link rel="stylesheet" href="preview.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/preview.css">
   <style>
     body {
       visibility: hidden;
       max-width: 40rem;
       margin: 0 auto;
       padding: 2rem 1.25rem 3rem;
-      background: #f4f0e6;
-      color: #1c1915;
-      font-family: "Segoe UI", sans-serif;
-      line-height: 1.4;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.5;
     }
     body.ready { visibility: visible; }
-    .error { color: #9a3412; }
+    .error { color: var(--violet); }
   </style>
 </head>
 <body>
   <script type="module">
-    import { translate } from "./gtml.js";
+    import { translate } from "./js/gtml.js";
 
     try {
-      const response = await fetch("./page.gtml");
-      if (!response.ok) throw new Error("No se pudo cargar page.gtml");
+      const response = await fetch("./pages/page.gtml");
+      if (!response.ok) throw new Error("No se pudo cargar pages/page.gtml");
       const src = await response.text();
       document.body.append(translate(src).fragment);
     } catch (error) {

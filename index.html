@@ -5,85 +5,95 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GTML</title>
-  <link rel="stylesheet" href="preview.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/preview.css">
   <style>
-    :root {
-      color-scheme: light;
-      --ink: #1c1915;
-      --muted: #57534e;
-      --paper: #f4f0e6;
-      --card: #fffdf8;
-      --line: #d6d0c4;
-      --rust: #c2410c;
-    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font-family: "Segoe UI", sans-serif;
-      line-height: 1.45;
+      font-family: var(--font);
+      font-weight: 400;
+      line-height: 1.5;
     }
     body, .preview { font-size: 1rem; }
-    a { color: var(--rust); }
-    code, pre, textarea, .tag-name, .tag-html, .tag-attrs {
+    a { color: var(--violet); }
+    code, .tag-name, .tag-html, .tag-attrs, dt {
+      font-family: var(--font);
+      font-weight: 560;
+    }
+    pre, textarea {
       font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
     }
     header, main { width: min(68rem, calc(100% - 2rem)); margin-inline: auto; }
-    header { padding: 2.5rem 0 1rem; }
+    header { padding: 2.75rem 0 1rem; }
     .kicker {
       margin: 0 0 0.35rem;
-      color: var(--rust);
+      color: var(--violet);
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-    h1 { margin: 0; font-size: 3rem; letter-spacing: -0.04em; }
-    header p:last-child { max-width: 38rem; }
-    h2 { margin: 2rem 0 0.8rem; font-size: 1.35rem; }
+    h1 { margin: 0; font-size: 3rem; font-weight: 600; letter-spacing: -0.03em; }
+    header p:last-child { max-width: 38rem; color: var(--muted); }
+    h2 { margin: 2.2rem 0 0.85rem; font-size: 1.35rem; font-weight: 600; }
     .card {
-      margin: 0 0 0.55rem;
-      background: var(--card);
-      border: 1px solid var(--line);
+      margin: 0 0 0.7rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
     }
     summary {
       display: grid;
       grid-template-columns: 11rem 6rem 1fr;
       gap: 0.35rem 0.8rem;
       align-items: baseline;
-      padding: 0.75rem 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
       cursor: pointer;
     }
     summary::-webkit-details-marker { display: none; }
-    .tag-name { font-weight: 700; }
-    .tag-html { color: var(--rust); }
-    .tag-summary, .tag-alias { color: var(--muted); grid-column: 1 / -1; }
-    .tag-attrs { grid-column: 1 / -1; color: var(--ink); font-size: 0.85rem; }
+    .tag-name { font-weight: 600; }
+    .tag-html { color: var(--violet); }
+    .tag-summary, .tag-alias { color: var(--muted); font-weight: 400; grid-column: 1 / -1; }
+    .tag-attrs { grid-column: 1 / -1; color: var(--ink); font-size: 0.85rem; font-weight: 500; }
     .card-body, .stack { display: grid; gap: 0.75rem; }
-    .card-body { padding: 0 0.9rem 0.9rem; }
+    .card-body { padding: 0 1rem 1rem; }
     pre {
       margin: 0;
-      padding: 0.8rem;
+      padding: 0.9rem 1rem;
       overflow: auto;
-      background: var(--ink);
-      color: #f4f0e6;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-inset);
       font-size: 0.85rem;
-      line-height: 1.45;
+      line-height: 1.5;
     }
     .preview {
-      padding: 1rem;
-      background: #f7f1e4;
-      border: 1px solid var(--ink);
+      padding: 1.1rem 1.15rem;
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
     }
     button, textarea, input[type="checkbox"] { font: inherit; }
     button {
       width: fit-content;
-      padding: 0.35rem 0.7rem;
-      border: 1px solid var(--ink);
-      background: transparent;
-      color: var(--ink);
+      padding: 0.5rem 0.95rem;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--violet);
+      font-weight: 560;
       cursor: pointer;
+      box-shadow: 4px 4px 10px rgba(72, 50, 168, 0.12), -3px -3px 8px #fff;
+    }
+    button:active {
+      box-shadow: var(--shadow-inset);
     }
     .split {
       display: grid;
@@ -94,23 +104,28 @@
     textarea {
       width: 100%;
       min-height: 22rem;
-      padding: 0.8rem;
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: #f4f0e6;
+      padding: 0.9rem 1rem;
+      border: 0;
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-inset);
       resize: vertical;
     }
     .mirror {
       display: flex;
       gap: 0.5rem;
       align-items: center;
-      margin: 0.6rem 0;
+      margin: 0.7rem 0;
     }
-    dl { display: grid; grid-template-columns: 8rem 1fr; gap: 0.35rem 1rem; margin: 0; }
-    dt { font-family: ui-monospace, Consolas, monospace; }
-    dd { margin: 0; }
+    input[type="checkbox"] { accent-color: var(--violet); }
+    dl { display: grid; grid-template-columns: 8rem 1fr; gap: 0.45rem 1rem; margin: 0; }
+    dd { margin: 0; color: var(--muted); }
     .note { color: var(--muted); }
-    :focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+    @media (prefers-reduced-motion: no-preference) {
+      button { transition: box-shadow 160ms ease; }
+    }
     @media (max-width: 720px) {
       summary, .split, dl { grid-template-columns: 1fr; }
       h1 { font-size: 2.3rem; }
@@ -166,12 +181,12 @@
     </section>
   </main>
   <script type="module">
-    import { getMap, translate } from "./gtml.js";
+    import { getMap, translate } from "./js/gtml.js";
 
     const map = getMap();
     const zones = document.querySelector("#zones");
-    const pageResponse = await fetch("./page.gtml");
-    if (!pageResponse.ok) throw new Error("No se pudo cargar page.gtml");
+    const pageResponse = await fetch("./pages/page.gtml");
+    if (!pageResponse.ok) throw new Error("No se pudo cargar pages/page.gtml");
     const pageSrc = await pageResponse.text();
 
     for (const zone of map.zones) {

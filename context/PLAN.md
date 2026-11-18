@@ -1,3 +1,4 @@
+<!-- PENDING-REVIEW -->
 # GTML: traductor y cheat sheet
 
 Un traductor GTML en archivos separados (diccionario JSON, página en texto plano y JavaScript que recorre el DOM) y una cheat sheet que enseña cada etiqueta, un día de pierna de ejemplo y un playground.
@@ -6,17 +7,17 @@ Se abre con un servidor local (`npx serve` o `python -m http.server` en `C:\dev\
 
 ## Archivos
 
-- [gtml.json](gtml.json) — diccionario. Datos solo: equivalencias, atributos, etiquetas vacías, alias y el texto de cada ficha.
-- [gtml.js](gtml.js) — traductor. Lo usan la página de ejemplo y la cheat sheet.
-- [page.gtml](page.gtml) — fragmento de un miércoles de pierna. Sin `<html>` ni `<body>`.
-- [preview.html](preview.html) — página casi vacía que traduce `page.gtml` antes del primer pintado.
-- [preview.css](preview.css) — aspecto de lo ya traducido (series, suplementos, recepción, ducha).
-- [index.html](index.html) — cheat sheet.
+- [data/gtml.json](../data/gtml.json) — diccionario. Datos solo: equivalencias, atributos, etiquetas vacías, alias y el texto de cada ficha.
+- [js/gtml.js](../js/gtml.js) — traductor. Lo usan la página de ejemplo y la cheat sheet.
+- [pages/page.gtml](../pages/page.gtml) — fragmento de un miércoles de pierna. Sin `<html>` ni `<body>`.
+- [preview.html](../preview.html) — página casi vacía que traduce `pages/page.gtml` antes del primer pintado.
+- [css/preview.css](../css/preview.css) — aspecto de lo ya traducido (series, suplementos, recepción, ducha).
+- [index.html](../index.html) — cheat sheet.
 
 ```mermaid
 flowchart TD
-  json["gtml.json"] --> js["gtml.js"]
-  page["page.gtml"] --> js
+  json["data/gtml.json"] --> js["js/gtml.js"]
+  page["pages/page.gtml"] --> js
   js --> preview["preview.html"]
   js --> sheet["index.html"]
   json --> sheet
@@ -50,7 +51,7 @@ Atributos globales en `attrs`:
 
 ## Traductor
 
-En [gtml.js](gtml.js), módulo con `await` de `gtml.json` y esta API:
+En [js/gtml.js](../js/gtml.js), módulo con `await` de `data/gtml.json` y esta API:
 
 - `getMap()` — el JSON ya cargado.
 - `translate(src, options)` — devuelve un `DocumentFragment` y el HTML en texto.
@@ -63,17 +64,17 @@ Pasos de `translate`:
 4. Atributos: ignorar los que empiezan por `on`. Si el nombre real está en `styleAttrs`, asignar `el.style`. Si no, `setAttribute`. Con el modo espejo, se suma `mirror` a `attrs`.
 5. Si el elemento no tiene texto ni hijos, rellenar desde los datos: mancuerna, barra y polea como `sentadilla · 80kg × 5`; botella, creatina, cafeína y whey con su cantidad; `day` con el texto que ya traiga o con `routine`.
 
-[preview.html](preview.html) pide `page.gtml`, traduce y añade el resultado al `body`. El `body` nace con `visibility: hidden` y pasa a visible al terminar. Si el `fetch` falla, muestra el error y se hace visible, para no quedarse en blanco.
+[preview.html](../preview.html) pide `pages/page.gtml`, traduce y añade el resultado al `body`. El `body` nace con `visibility: hidden` y pasa a visible al terminar. Si el `fetch` falla, muestra el error y se hace visible, para no quedarse en blanco.
 
 ## Página de ejemplo
 
-[page.gtml](page.gtml) es el bloque ya cerrado: recepción con `day routine="leg-day"` y `torno`, sala con cafeína, mancuerna, `exercise`, `rest`, polea con `queue="12-teenagers"`, botella, whey y creatina, y ducha con `shampoo`, `gel` y `towel`. Los kilos van en `load`.
+[pages/page.gtml](../pages/page.gtml) es el bloque ya cerrado: recepción con `day routine="leg-day"` y `torno`, sala con cafeína, mancuerna, `exercise`, `rest`, polea con `queue="12-teenagers"`, botella, whey y creatina, y ducha con `shampoo`, `gel` y `towel`. Los kilos van en `load`.
 
 ## Cheat sheet
 
-[index.html](index.html) construye las fichas recorriendo `gtml.json`, agrupadas por zona. Cada ficha muestra el nombre, la etiqueta HTML, el resumen y los atributos. Al abrirla: el ejemplo, la preview (el mismo `translate` y [preview.css](preview.css) bajo un contenedor `.preview`) y el HTML resultante, con un botón de copiar.
+[index.html](../index.html) construye las fichas recorriendo `data/gtml.json`, agrupadas por zona. Cada ficha muestra el nombre, la etiqueta HTML, el resumen y los atributos. Al abrirla: el ejemplo, la preview (el mismo `translate` y [css/preview.css](../css/preview.css) bajo un contenedor `.preview`) y el HTML resultante, con un botón de copiar.
 
-Debajo, el día entero: el texto de `page.gtml`, su preview y su HTML.
+Debajo, el día entero: el texto de `pages/page.gtml`, su preview y su HTML.
 
 El playground es un textarea con ese mismo texto. Cada cambio vuelve a traducir. Un checkbox "modo espejo" pasa `mirror: true`. En estrecho, el texto queda arriba y la preview abajo.
 

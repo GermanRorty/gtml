@@ -2,11 +2,11 @@
 let map = null;
 let loadError = null;
 try {
-  const response = await fetch(new URL("./gtml.json", import.meta.url));
-  if (!response.ok) throw new Error("No se pudo cargar gtml.json");
+  const response = await fetch(new URL("../data/gtml.json", import.meta.url));
+  if (!response.ok) throw new Error("No se pudo cargar data/gtml.json");
   map = await response.json();
 } catch (error) {
-  loadError = error instanceof Error ? error : new Error("No se pudo cargar gtml.json");
+  loadError = error instanceof Error ? error : new Error("No se pudo cargar data/gtml.json");
 }
 
 const HTML_VOID = new Set([
