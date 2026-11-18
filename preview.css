@@ -1,0 +1,153 @@
+[data-gtml="recepcion"] {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 2px solid #1c1915;
+}
+
+[data-gtml="day"] {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+[data-gtml="torno"],
+[data-gtml="spot"] {
+  color: #9a3412;
+  font-weight: 600;
+}
+
+[data-gtml="floor"] {
+  display: grid;
+  gap: 0.75rem;
+}
+
+[data-gtml="dumbbell"],
+[data-gtml="barbell"],
+[data-gtml="cable"] {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #1c1915;
+  background: #fffdf8;
+}
+
+[data-gtml="cable"][data-queue]::after {
+  content: "Cola · " attr(data-queue);
+  display: block;
+  margin-top: 0.25rem;
+  color: #57534e;
+  font-size: 0.85rem;
+}
+
+[data-gtml="exercise"] {
+  width: fit-content;
+  padding: 0.45rem 0.75rem;
+  border: 0;
+  background: #c2410c;
+  color: #fffaf3;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-gtml="rest"] {
+  display: block;
+  height: 0;
+  margin: 0.35rem 0;
+  border: 0;
+  border-top: 1px dashed #a8a29e;
+}
+
+[data-gtml="rack"] {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+[data-gtml="plate"][data-kg]::before {
+  content: attr(data-kg) " kg  ";
+  font-weight: 700;
+}
+
+[data-gtml="superset"] {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid #c2410c;
+}
+
+[data-gtml="caffeine"],
+[data-gtml="creatine"],
+[data-gtml="whey-protein"],
+[data-gtml="water-bottle"] {
+  margin: 0;
+}
+
+[data-gtml="caffeine"]::before,
+[data-gtml="creatine"]::before,
+[data-gtml="whey-protein"]::before,
+[data-gtml="water-bottle"]::before {
+  display: inline-block;
+  margin-right: 0.4rem;
+  color: #9a3412;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+[data-gtml="caffeine"]::before { content: "Cafeína"; }
+[data-gtml="creatine"]::before { content: "Creatina"; }
+[data-gtml="whey-protein"]::before { content: "Whey"; }
+[data-gtml="water-bottle"]::before { content: "Agua"; }
+
+[data-gtml="shower"] {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 2px solid #1c1915;
+  color: #44403c;
+}
+
+[data-gtml="gymbro"] {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}
+
+[data-gtml="coach"] {
+  margin: 0;
+  padding-left: 0.75rem;
+  border-left: 3px solid #c2410c;
+}
+
+[data-gtml="pr"] {
+  background: #fde68a;
+  padding: 0 0.2rem;
+}
+
+[data-gtml="gains"] {
+  width: 12rem;
+  height: 0.8rem;
+  accent-color: #c2410c;
+}
+
+[data-gtml="clipboard"] {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px dashed #1c1915;
+}
+
+[data-gtml="check-in"] {
+  width: 8rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #1c1915;
+  font: inherit;
+}

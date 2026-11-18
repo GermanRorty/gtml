@@ -1,0 +1,228 @@
+{
+  "zones": [
+    { "id": "entrada", "title": "Entrada" },
+    { "id": "sala", "title": "Sala" },
+    { "id": "suplementos", "title": "Suplementos" },
+    { "id": "ducha", "title": "Ducha" },
+    { "id": "texto", "title": "Texto" }
+  ],
+  "globalAttrs": ["member", "pump", "gainz", "to", "weight"],
+  "tags": {
+    "recepcion": {
+      "html": "header",
+      "zone": "entrada",
+      "summary": "Cabecera de la página.",
+      "attrs": [],
+      "example": "<recepcion>\n  <day routine=\"leg-day\">Miércoles</day>\n</recepcion>"
+    },
+    "day": {
+      "html": "p",
+      "zone": "entrada",
+      "summary": "El día de entreno. Si no escribes texto, se usa routine.",
+      "attrs": ["routine"],
+      "example": "<day routine=\"leg-day\">Miércoles de pierna</day>"
+    },
+    "torno": {
+      "html": "a",
+      "zone": "entrada",
+      "summary": "El torno. to es el enlace y member el identificador.",
+      "attrs": ["member", "to"],
+      "example": "<torno member=\"042\" to=\"#floor\">Entrar</torno>"
+    },
+    "floor": {
+      "html": "main",
+      "zone": "sala",
+      "summary": "La sala, entre la recepción y la ducha.",
+      "attrs": [],
+      "example": "<floor>\n  <dumbbell exercise=\"sentadilla\" load=\"80kg\" reps=\"5\"></dumbbell>\n</floor>"
+    },
+    "dumbbell": {
+      "html": "article",
+      "zone": "sala",
+      "summary": "Una serie con mancuernas.",
+      "attrs": ["exercise", "load", "reps", "sets"],
+      "example": "<dumbbell exercise=\"sentadilla\" load=\"80kg\" reps=\"5\" sets=\"4\"></dumbbell>"
+    },
+    "barbell": {
+      "html": "article",
+      "zone": "sala",
+      "summary": "Una serie con barra.",
+      "attrs": ["exercise", "load", "reps", "sets"],
+      "example": "<barbell exercise=\"peso-muerto\" load=\"140kg\" reps=\"3\" sets=\"5\"></barbell>"
+    },
+    "cable": {
+      "html": "article",
+      "zone": "sala",
+      "summary": "La polea. queue es la cola.",
+      "attrs": ["exercise", "load", "reps", "sets", "queue"],
+      "example": "<cable exercise=\"pulldown\" queue=\"12-teenagers\" load=\"40kg\" reps=\"12\"></cable>"
+    },
+    "rack": {
+      "html": "ul",
+      "zone": "sala",
+      "summary": "Una lista. Cada plate es una línea.",
+      "attrs": [],
+      "example": "<rack>\n  <plate kg=\"20\">Sentadilla</plate>\n  <plate kg=\"10\">Zancadas</plate>\n</rack>"
+    },
+    "plate": {
+      "html": "li",
+      "zone": "sala",
+      "summary": "Una línea del rack.",
+      "attrs": ["kg"],
+      "example": "<plate kg=\"20\">Sentadilla</plate>"
+    },
+    "superset": {
+      "html": "div",
+      "zone": "sala",
+      "summary": "Dos ejercicios seguidos.",
+      "attrs": [],
+      "example": "<superset>\n  <dumbbell exercise=\"curl\" load=\"12kg\" reps=\"10\"></dumbbell>\n  <dumbbell exercise=\"press\" load=\"14kg\" reps=\"10\"></dumbbell>\n</superset>"
+    },
+    "exercise": {
+      "html": "button",
+      "zone": "sala",
+      "summary": "Un botón.",
+      "attrs": [],
+      "example": "<exercise>Empezar serie</exercise>"
+    },
+    "rest": {
+      "html": "br",
+      "zone": "sala",
+      "summary": "Una pausa. Es vacía: no hace falta cerrarla.",
+      "attrs": [],
+      "example": "<dumbbell exercise=\"curl\" load=\"10kg\" reps=\"12\"></dumbbell>\n<rest>\n<dumbbell exercise=\"press\" load=\"14kg\" reps=\"8\"></dumbbell>"
+    },
+    "creatine": {
+      "html": "p",
+      "zone": "suplementos",
+      "summary": "Creatina.",
+      "attrs": ["grams"],
+      "example": "<creatine grams=\"5\"></creatine>"
+    },
+    "caffeine": {
+      "html": "p",
+      "zone": "suplementos",
+      "summary": "Cafeína.",
+      "attrs": ["mg"],
+      "example": "<caffeine mg=\"150\"></caffeine>"
+    },
+    "whey-protein": {
+      "html": "p",
+      "zone": "suplementos",
+      "summary": "Batido.",
+      "attrs": ["scoops", "flavor"],
+      "example": "<whey-protein scoops=\"1\" flavor=\"vanilla\"></whey-protein>"
+    },
+    "water-bottle": {
+      "html": "p",
+      "zone": "suplementos",
+      "summary": "Botella.",
+      "attrs": ["liters"],
+      "example": "<water-bottle liters=\"1.5\"></water-bottle>"
+    },
+    "shower": {
+      "html": "footer",
+      "zone": "ducha",
+      "summary": "El cierre. shampoo y gel, si aparecen, significan sí.",
+      "attrs": ["shampoo", "gel", "temperature"],
+      "example": "<shower shampoo gel temperature=\"38\">\n  <towel>La de siempre</towel>\n</shower>"
+    },
+    "towel": {
+      "html": "span",
+      "zone": "ducha",
+      "summary": "La toalla.",
+      "attrs": [],
+      "example": "<towel>La de siempre</towel>"
+    },
+    "gymbro": {
+      "html": "h1",
+      "zone": "texto",
+      "summary": "El título.",
+      "attrs": [],
+      "example": "<gymbro>Mi rutina</gymbro>"
+    },
+    "coach": {
+      "html": "blockquote",
+      "zone": "texto",
+      "summary": "Lo que dice el entrenador.",
+      "attrs": [],
+      "example": "<coach>Rodillas hacia fuera.</coach>"
+    },
+    "pr": {
+      "html": "mark",
+      "zone": "texto",
+      "summary": "Una marca.",
+      "attrs": [],
+      "example": "<pr>140 kg</pr>"
+    },
+    "gains": {
+      "html": "progress",
+      "zone": "texto",
+      "summary": "Progreso. value y max se quedan como atributos de progress.",
+      "attrs": ["value", "max"],
+      "example": "<gains value=\"70\" max=\"100\"></gains>"
+    },
+    "spot": {
+      "html": "a",
+      "zone": "texto",
+      "summary": "Un enlace.",
+      "attrs": ["to"],
+      "example": "<spot to=\"#floor\">Ir a la sala</spot>"
+    },
+    "clipboard": {
+      "html": "form",
+      "zone": "texto",
+      "summary": "Un formulario.",
+      "attrs": [],
+      "example": "<clipboard>\n  <check-in type=\"number\" name=\"kilos\">\n</clipboard>"
+    },
+    "check-in": {
+      "html": "input",
+      "zone": "texto",
+      "summary": "Un campo. type y name se quedan como atributos del input.",
+      "attrs": ["type", "name"],
+      "example": "<check-in type=\"number\" name=\"kilos\">"
+    }
+  },
+  "attrs": {
+    "member": "id",
+    "pump": "id",
+    "gainz": "class",
+    "to": "href",
+    "routine": "data-routine",
+    "exercise": "data-exercise",
+    "load": "data-load",
+    "reps": "data-reps",
+    "sets": "data-sets",
+    "queue": "data-queue",
+    "liters": "data-liters",
+    "grams": "data-grams",
+    "mg": "data-mg",
+    "scoops": "data-scoops",
+    "flavor": "data-flavor",
+    "temperature": "data-temperature",
+    "kg": "data-kg",
+    "weight": "width"
+  },
+  "styleAttrs": ["width", "height", "color", "padding", "margin"],
+  "void": ["rest"],
+  "aliases": {
+    "descanso": "rest"
+  },
+  "mirror": {
+    "bulk": "padding",
+    "cut": "margin",
+    "sweat": "opacity",
+    "stretch": "letter-spacing",
+    "lean": "font-weight",
+    "bulky": "font-weight"
+  },
+  "mirrorNotes": {
+    "bulk": "padding",
+    "cut": "margin",
+    "sweat": "opacity",
+    "stretch": "letter-spacing",
+    "lean": "font-weight 300 si el valor va vacío",
+    "bulky": "font-weight 700 si el valor va vacío"
+  }
+}

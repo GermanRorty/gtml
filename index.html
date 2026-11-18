@@ -1,0 +1,283 @@
+<!-- PENDING-REVIEW -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GTML</title>
+  <link rel="stylesheet" href="preview.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c1915;
+      --muted: #57534e;
+      --paper: #f4f0e6;
+      --card: #fffdf8;
+      --line: #d6d0c4;
+      --rust: #c2410c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+    body, .preview { font-size: 1rem; }
+    a { color: var(--rust); }
+    code, pre, textarea, .tag-name, .tag-html, .tag-attrs {
+      font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    }
+    header, main { width: min(68rem, calc(100% - 2rem)); margin-inline: auto; }
+    header { padding: 2.5rem 0 1rem; }
+    .kicker {
+      margin: 0 0 0.35rem;
+      color: var(--rust);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: 3rem; letter-spacing: -0.04em; }
+    header p:last-child { max-width: 38rem; }
+    h2 { margin: 2rem 0 0.8rem; font-size: 1.35rem; }
+    .card {
+      margin: 0 0 0.55rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    summary {
+      display: grid;
+      grid-template-columns: 11rem 6rem 1fr;
+      gap: 0.35rem 0.8rem;
+      align-items: baseline;
+      padding: 0.75rem 0.9rem;
+      cursor: pointer;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .tag-name { font-weight: 700; }
+    .tag-html { color: var(--rust); }
+    .tag-summary, .tag-alias { color: var(--muted); grid-column: 1 / -1; }
+    .tag-attrs { grid-column: 1 / -1; color: var(--ink); font-size: 0.85rem; }
+    .card-body, .stack { display: grid; gap: 0.75rem; }
+    .card-body { padding: 0 0.9rem 0.9rem; }
+    pre {
+      margin: 0;
+      padding: 0.8rem;
+      overflow: auto;
+      background: var(--ink);
+      color: #f4f0e6;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+    .preview {
+      padding: 1rem;
+      background: #f7f1e4;
+      border: 1px solid var(--ink);
+    }
+    button, textarea, input[type="checkbox"] { font: inherit; }
+    button {
+      width: fit-content;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    textarea {
+      width: 100%;
+      min-height: 22rem;
+      padding: 0.8rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #f4f0e6;
+      resize: vertical;
+    }
+    .mirror {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin: 0.6rem 0;
+    }
+    dl { display: grid; grid-template-columns: 8rem 1fr; gap: 0.35rem 1rem; margin: 0; }
+    dt { font-family: ui-monospace, Consolas, monospace; }
+    dd { margin: 0; }
+    .note { color: var(--muted); }
+    :focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+    @media (max-width: 720px) {
+      summary, .split, dl { grid-template-columns: 1fr; }
+      h1 { font-size: 2.3rem; }
+      .tag-summary, .tag-attrs, .tag-alias { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="kicker">Gym Text Markup Language</p>
+    <h1>GTML</h1>
+    <p>Etiquetas de gimnasio que se traducen a HTML. Los kilos van en <code>load</code>. <code>weight</code> es el ancho.</p>
+    <p><a href="preview.html">Ver el día de pierna traducido</a> · <a href="editor.html">Editor</a></p>
+  </header>
+  <main>
+    <div id="zones"></div>
+    <section>
+      <h2>Atributos de cualquier etiqueta</h2>
+      <dl id="globals"></dl>
+    </section>
+    <section>
+      <h2>Modo espejo</h2>
+      <p class="note">Estos atributos solo se aplican si el playground tiene el modo espejo activo. <code>weight</code> no está aquí: cambia el ancho siempre.</p>
+      <dl id="mirror"></dl>
+    </section>
+    <section>
+      <h2>Día entero</h2>
+      <div class="split">
+        <pre id="day-src"></pre>
+        <div class="stack">
+          <div id="day-preview" class="preview"></div>
+          <pre id="day-html"></pre>
+          <button type="button" id="day-copy">Copiar HTML</button>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Playground</h2>
+      <div class="split">
+        <div>
+          <label for="src">GTML</label>
+          <textarea id="src" spellcheck="false"></textarea>
+          <label class="mirror">
+            <input id="mirror-toggle" type="checkbox">
+            Modo espejo
+          </label>
+        </div>
+        <div class="stack">
+          <div id="play-preview" class="preview"></div>
+          <pre id="play-html"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module">
+    import { getMap, translate } from "./gtml.js";
+
+    const map = getMap();
+    const zones = document.querySelector("#zones");
+    const pageResponse = await fetch("./page.gtml");
+    if (!pageResponse.ok) throw new Error("No se pudo cargar page.gtml");
+    const pageSrc = await pageResponse.text();
+
+    for (const zone of map.zones) {
+      const section = document.createElement("section");
+      const heading = document.createElement("h2");
+      heading.textContent = zone.title;
+      section.append(heading);
+      for (const [name, tag] of Object.entries(map.tags)) {
+        if (tag.zone === zone.id) section.append(renderCard(name, tag));
+      }
+      zones.append(section);
+    }
+
+    const globals = document.querySelector("#globals");
+    for (const name of map.globalAttrs) {
+      addPair(globals, name, map.attrs[name]);
+    }
+    const mirrorList = document.querySelector("#mirror");
+    for (const [name, note] of Object.entries(map.mirrorNotes)) {
+      addPair(mirrorList, name, note);
+    }
+
+    const dayPreview = document.querySelector("#day-preview");
+    const dayHtml = document.querySelector("#day-html");
+    document.querySelector("#day-src").textContent = pageSrc.trim();
+    paint(pageSrc, false, dayPreview, dayHtml);
+    document.querySelector("#day-copy").addEventListener("click", () => copyText(dayHtml.textContent));
+
+    const src = document.querySelector("#src");
+    const playPreview = document.querySelector("#play-preview");
+    const playHtml = document.querySelector("#play-html");
+    const mirrorToggle = document.querySelector("#mirror-toggle");
+    src.value = pageSrc.trim();
+    const renderPlay = () => paint(src.value, mirrorToggle.checked, playPreview, playHtml);
+    src.addEventListener("input", renderPlay);
+    mirrorToggle.addEventListener("change", renderPlay);
+    renderPlay();
+
+    function renderCard(name, tag) {
+      const details = document.createElement("details");
+      details.className = "card";
+      const summary = document.createElement("summary");
+      summary.append(
+        line("tag-name", name),
+        line("tag-html", tag.html),
+        line("tag-summary", tag.summary),
+      );
+      if (tag.attrs.length) summary.append(line("tag-attrs", tag.attrs.join("  ")));
+      const aliases = Object.entries(map.aliases)
+        .filter(([, target]) => target === name)
+        .map(([alias]) => alias);
+      if (aliases.length) summary.append(line("tag-alias", `También ${aliases.join(", ")}`));
+
+      const body = document.createElement("div");
+      body.className = "card-body";
+      details.append(summary, body);
+      details.addEventListener("toggle", () => {
+        if (!details.open || body.childElementCount) return;
+        body.append(renderExample(tag));
+      });
+      return details;
+    }
+
+    function renderExample(tag) {
+      const source = document.createElement("pre");
+      source.textContent = tag.example;
+      const preview = document.createElement("div");
+      preview.className = "preview";
+      const html = document.createElement("pre");
+      const { fragment, html: text } = translate(tag.example);
+      preview.append(fragment);
+      html.textContent = text;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Copiar HTML";
+      button.addEventListener("click", () => copyText(text));
+      const wrap = document.createElement("div");
+      wrap.className = "stack";
+      wrap.append(source, preview, html, button);
+      return wrap;
+    }
+
+    function paint(source, mirror, preview, html) {
+      const result = translate(source, { mirror });
+      preview.replaceChildren(result.fragment);
+      html.textContent = result.html;
+    }
+
+    function addPair(list, name, value) {
+      const term = document.createElement("dt");
+      term.textContent = name;
+      const detail = document.createElement("dd");
+      detail.textContent = value;
+      list.append(term, detail);
+    }
+
+    function line(className, text) {
+      const span = document.createElement("span");
+      span.className = className;
+      span.textContent = text;
+      return span;
+    }
+
+    async function copyText(text) {
+      await navigator.clipboard.writeText(text);
+    }
+  </script>
+</body>
+</html>

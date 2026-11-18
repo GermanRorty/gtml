@@ -1,0 +1,23 @@
+<recepcion>
+  <day routine="leg-day">Miércoles de pierna</day>
+  <torno member="042" to="#floor">Entrar</torno>
+</recepcion>
+
+<floor member="floor">
+  <caffeine mg="150"></caffeine>
+
+  <dumbbell exercise="bulgarian-split-squat" load="12kg" reps="10" sets="4"></dumbbell>
+  <exercise>Empezar serie</exercise>
+  <rest>
+
+  <cable exercise="pulldown" queue="12-teenagers" load="40kg" reps="12"></cable>
+  <rest>
+
+  <water-bottle liters="1.5"></water-bottle>
+  <whey-protein scoops="1" flavor="vanilla"></whey-protein>
+  <creatine grams="5"></creatine>
+</floor>
+
+<shower shampoo gel temperature="38">
+  <towel>La de siempre</towel>
+</shower>
