@@ -165,6 +165,10 @@ section.ya-card {
 	resize: none;
 }
 
+.editor-view-toggle {
+	display: none;
+}
+
 .spa-page-title {
 	margin: 0;
 	padding: 1rem 2rem;
@@ -889,6 +893,66 @@ section.ya-card {
 @media (max-width: 719px) {
 	.site-header > div > img {
 		width: 6rem;
+	}
+
+	body.ya-height-viewport {
+		height: auto;
+		min-height: 100vh;
+	}
+
+	#spa-view.spa-route-editor {
+		height: auto;
+		min-height: calc(100vh - var(--site-header-height, 7rem));
+	}
+
+	.spa-route-editor > .spa-route {
+		height: auto;
+		min-height: 0;
+		flex: 0 0 auto;
+	}
+
+	.editor-workspace {
+		position: relative;
+		height: auto;
+		flex: 0 0 auto;
+		align-content: flex-start;
+		padding-top: 3rem;
+	}
+
+	.spa-route-editor .editor-workspace.ya-flex-1 {
+		height: auto;
+		min-height: 0;
+		flex: 0 0 auto;
+	}
+
+	.editor-view-toggle {
+		position: absolute;
+		top: 0.5rem;
+		right: 0.75rem;
+		z-index: 20;
+		display: inline-flex;
+		padding: 0.4rem 0.75rem;
+		font-size: 0.85rem;
+	}
+
+	.editor-input-pane {
+		height: 60vh;
+		min-height: 22rem;
+	}
+
+	.editor-preview-pane {
+		display: none;
+		height: auto;
+		min-height: 22rem;
+		overflow: visible;
+	}
+
+	.editor-workspace.is-preview-visible .editor-input-pane {
+		display: none;
+	}
+
+	.editor-workspace.is-preview-visible .editor-preview-pane {
+		display: block;
 	}
 
 	#style-catalog {

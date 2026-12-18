@@ -21,12 +21,15 @@
       · <a class="ya-link" href="estilos.html">Estilos</a>
     </div>
   </header>
-  <div class="ya-grid ya-grid-small ya-flex-1 ya-height-1-1 ya-padding-small ya-padding-remove-top">
-    <div class="ya-width-1-2@m ya-flex ya-flex-column">
+  <div class="editor-workspace ya-grid ya-grid-small ya-flex-1 ya-height-1-1 ya-padding-small ya-padding-remove-top">
+    <div class="editor-input-pane ya-width-1-2@m ya-flex ya-flex-column">
       <label class="ya-sr" for="src">GTML</label>
       <textarea id="src" class="ya-textarea ya-font-mono ya-flex-1" spellcheck="false"></textarea>
     </div>
-    <div id="preview" class="ya-card ya-card-default ya-padding ya-width-1-2@m ya-overflow-auto" aria-label="Vista traducida"></div>
+    <div id="preview" class="editor-preview-pane ya-card ya-card-default ya-padding ya-width-1-2@m ya-overflow-auto" aria-label="Vista traducida"></div>
+    <button class="editor-view-toggle ya-button ya-button-primary" type="button" aria-controls="src preview" aria-pressed="false">
+      Ver resultado
+    </button>
   </div>
   <script type="module" src="./js/editor.js"></script>
 </body>
