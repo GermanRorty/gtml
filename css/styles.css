@@ -300,6 +300,11 @@ section.ya-card {
 }
 
 /* Muestras de la página de estilos */
+.style-header,
+#style-catalog {
+	width: min(100rem, calc(100% - clamp(2rem, 6vw, 5rem)));
+}
+
 #style-catalog {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -383,6 +388,62 @@ section.ya-card {
 	height: 28px;
 }
 
+.stage-list {
+	height: 3rem;
+}
+
+.stage-list .chip {
+	height: 0.35rem;
+	min-height: 0;
+}
+
+.chip-wrap {
+	width: 45%;
+	height: 0.35rem;
+	min-height: 0;
+}
+
+.container-track {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	height: 2rem;
+	overflow: hidden;
+	border-radius: 0.55rem;
+	background: #f2effa;
+	box-shadow: inset 0 0 0 1px rgba(72, 50, 168, 0.16);
+}
+
+.container-track .chip {
+	height: 0.7rem;
+}
+
+.sample-note {
+	display: block;
+	margin-top: 0.25rem;
+	color: var(--muted);
+	font-size: 0.68rem;
+}
+
+.section-demo {
+	width: 100%;
+	border-radius: 0.5rem;
+	font-size: 0.72rem;
+	text-align: center;
+}
+
+.overflow-demo {
+	width: 100%;
+	max-width: 12rem;
+	height: 2rem;
+	padding: 0.25rem 0.4rem;
+	border-radius: 0.5rem;
+	background: var(--surface);
+	box-shadow: var(--shadow-inset);
+	font-size: 0.65rem;
+	line-height: 1.25;
+}
+
 .chip {
 	height: 14px;
 	min-height: 8px;
@@ -411,6 +472,64 @@ section.ya-card {
 	width: 8px;
 	height: 8px;
 	background: var(--ink);
+}
+
+.spacing-demo {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	max-width: 9rem;
+	padding: 0.35rem;
+	border: 1px dashed rgba(72, 50, 168, 0.28);
+	border-radius: 0.55rem;
+	background:
+		repeating-linear-gradient(
+			to bottom,
+			rgba(72, 50, 168, 0.035) 0,
+			rgba(72, 50, 168, 0.035) 1px,
+			transparent 1px,
+			transparent 5px
+		),
+		#f8f7fc;
+}
+
+.spacing-block {
+	width: 100%;
+	height: 0.55rem;
+	flex: 0 0 0.55rem;
+	border-radius: 999px;
+	background: var(--violet);
+}
+
+.spacing-block-margin-bottom,
+.spacing-block-margin-top {
+	position: relative;
+}
+
+.spacing-block-margin-bottom::after,
+.spacing-block-margin-top::before {
+	position: absolute;
+	left: 0.2rem;
+	color: var(--violet);
+	font-size: 0.65rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.spacing-block-margin-bottom::after {
+	top: 100%;
+	content: "↓";
+	transform: translateY(1px);
+}
+
+.spacing-block-margin-top::before {
+	bottom: 100%;
+	content: "↑";
+	transform: translateY(-1px);
+}
+
+.spacing-block-alt {
+	background: #b9a6f2;
 }
 
 .chip-width-8 {
@@ -442,6 +561,40 @@ section.ya-card {
 	height: 14px;
 }
 
+.card-demo,
+.details-demo {
+	width: 100%;
+	min-width: 0;
+	font-size: 0.75rem;
+}
+
+.card-demo {
+	min-height: 2.5rem;
+}
+
+.details-demo > summary {
+	font-weight: 560;
+}
+
+.details-demo[open] > summary {
+	border-bottom: 1px solid var(--line);
+}
+
+.text-align-demo {
+	width: 100%;
+	padding: 0.25rem 0.4rem;
+	border: 1px dashed var(--line);
+	border-radius: 0.4rem;
+	font-size: 0.7rem;
+}
+
+.code-sample {
+	width: 100%;
+	min-width: 0;
+	padding: 0.45rem;
+	font-size: 0.68rem;
+}
+
 .sample-alert {
 	padding: 2px 6px;
 }
@@ -454,6 +607,17 @@ section.ya-card {
 .sample-list-divider {
 	width: 72px;
 	padding: 0;
+}
+
+.sample-striped-list {
+	width: 100%;
+	padding: 0;
+	list-style: none;
+	font-size: 0.7rem;
+}
+
+.sample-striped-list li {
+	padding: 0.12rem 0.35rem;
 }
 
 .chip-height-4 {
@@ -507,6 +671,36 @@ section.ya-card {
 
 	#style-catalog {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* Mantén proporciones ilustrativas en los ejemplos aunque las utilidades
+	   reales pasen a ancho completo en el breakpoint móvil. */
+	#style-catalog .stage .ya-width-1-2 {
+		width: calc(50% - var(--ya-gap) / 2);
+	}
+
+	#style-catalog .stage .ya-width-1-3 {
+		width: calc(33.333% - var(--ya-gap) * 2 / 3);
+	}
+
+	#style-catalog .stage .ya-width-2-3 {
+		width: calc(66.666% - var(--ya-gap) / 3);
+	}
+
+	#style-catalog .stage .ya-width-1-4 {
+		width: calc(25% - var(--ya-gap) * 3 / 4);
+	}
+
+	#style-catalog .stage .ya-width-3-4 {
+		width: calc(75% - var(--ya-gap) / 4);
+	}
+
+	#style-catalog .stage .ya-child-width-1-2 > * {
+		width: calc(50% - var(--ya-gap) / 2);
+	}
+
+	#style-catalog .stage .ya-child-width-1-3 > * {
+		width: calc(33.333% - var(--ya-gap) * 2 / 3);
 	}
 
 	.tag-summary,

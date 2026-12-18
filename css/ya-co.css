@@ -107,7 +107,7 @@ a {
 	--ya-gap: 2rem;
 }
 .ya-grid-collapse {
-	--ya-gap: 0;
+	--ya-gap: 0px;
 }
 .ya-grid > * {
 	min-width: 0;
