@@ -300,25 +300,83 @@ section.ya-card {
 }
 
 /* Muestras de la página de estilos */
+#style-catalog {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.25rem;
+	align-items: start;
+	padding-bottom: 3rem;
+}
+
+.style-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: end;
+	gap: 1.5rem;
+	padding-top: 2rem;
+	padding-bottom: 1.4rem;
+}
+
+.style-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem;
+}
+
+.style-group {
+	min-width: 0;
+	padding: 1.2rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--surface);
+	box-shadow: 4px 5px 16px rgba(72, 50, 168, 0.045);
+}
+
+.style-group > .ya-heading-small {
+	margin: 0 0 0.85rem;
+	padding-bottom: 0.7rem;
+	border-bottom: 1px solid var(--line);
+	font-size: 1.2rem;
+}
+
 .specimen {
 	display: grid;
-	grid-template-columns: 13rem minmax(0, 1fr);
-	gap: 0.75rem 1rem;
+	grid-template-columns: minmax(8rem, 0.9fr) minmax(0, 1.1fr);
+	gap: 0.55rem 0.85rem;
 	align-items: center;
-	margin: 0 0 0.55rem;
+	margin: 0;
+	padding: 0.5rem;
+	border-radius: var(--radius-sm);
+}
+
+.specimen + .specimen {
+	margin-top: 0.35rem;
+}
+
+.specimen:hover {
+	background: #f8f7fc;
 }
 
 .specimen code {
-	font-size: 0.82rem;
+	width: fit-content;
+	max-width: 100%;
+	padding: 0.25rem 0.4rem;
+	border-radius: 0.45rem;
+	background: var(--violet-soft);
+	color: var(--violet);
+	font-size: 0.77rem;
+	overflow-wrap: anywhere;
 }
 
 .stage {
-	width: 72px;
-	height: 14px;
+	width: 100%;
+	max-width: 12rem;
+	height: 2rem;
+	padding: 0.3rem;
 	overflow: hidden;
-	border-radius: 3px;
-	background: #efeafc;
-	box-shadow: inset 0 0 0 1px rgba(72, 50, 168, 0.28);
+	border-radius: 0.55rem;
+	background: #f2effa;
+	box-shadow: inset 0 0 0 1px rgba(72, 50, 168, 0.16);
 }
 
 .stage-tall {
@@ -375,7 +433,8 @@ section.ya-card {
 }
 
 .specimen-divider {
-	width: 72px;
+	width: 100%;
+	max-width: 12rem;
 }
 
 .sample-card {
@@ -446,14 +505,30 @@ section.ya-card {
 		width: 6rem;
 	}
 
+	#style-catalog {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
 	.tag-summary,
 	.tag-alias,
 	.tag-attrs {
 		grid-column: 1 / -1;
 	}
+}
+
+@media (max-width: 480px) {
+	.style-header {
+		align-items: start;
+		flex-direction: column;
+		gap: 0.85rem;
+	}
+
+	.style-group {
+		padding: 0.9rem;
+	}
 
 	.specimen {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
