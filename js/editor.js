@@ -2,7 +2,7 @@
 import { translate } from "./gtml.js";
 
 const PAGE_SOURCE_URL = "./pages/page.gtml";
-const FALLBACK_SOURCE = "<gymbro>Mi rutina</gymbro>";
+const FALLBACK_SOURCE = "<headline level=\"1\">Mi rutina</headline>";
 
 function showError(preview, message) {
   const note = document.createElement("p");

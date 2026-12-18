@@ -1,49 +1,107 @@
 /* PENDING-REVIEW */
+/* GTML sample preview */
 [data-gtml="recepcion"] {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 1rem;
-  margin: 0 0 1.25rem;
-  padding-bottom: 0.85rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.9rem;
   border-bottom: 1px solid var(--line);
 }
 
-[data-gtml="day"] {
+[data-gtml="headline"] {
   margin: 0;
   color: var(--violet);
-  font-size: 1.7rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
 }
 
-[data-gtml="torno"],
-[data-gtml="spot"] {
-  color: var(--violet);
-  font-weight: 560;
+h1[data-gtml="headline"] {
+  font-size: 2rem;
+}
+
+h2[data-gtml="headline"] {
+  font-size: 1.45rem;
+}
+
+h3[data-gtml="headline"],
+h4[data-gtml="headline"],
+h5[data-gtml="headline"],
+h6[data-gtml="headline"] {
+  font-size: 1.1rem;
+}
+
+[data-gtml="wayfinding"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 [data-gtml="floor"] {
   display: grid;
-  gap: 0.75rem;
+  gap: 1rem;
 }
 
-[data-gtml="dumbbell"],
-[data-gtml="barbell"],
-[data-gtml="cable"] {
-  margin: 0;
-  padding: 0.85rem 1rem;
-  border-radius: var(--radius-sm);
+[data-gtml="day"] {
+  width: fit-content;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--violet-soft);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+[data-gtml="muscle-group"] {
+  display: grid;
+  gap: 0.65rem;
+}
+
+[data-gtml="routine"] {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow);
 }
 
-[data-gtml="cable"][data-queue]::after {
-  content: "Cola · " attr(data-queue);
-  display: block;
-  margin-top: 0.25rem;
+[data-gtml="rack"],
+[data-gtml="circuit"] {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding-left: 1.35rem;
+}
+
+[data-gtml="set"] {
+  padding-left: 0.2rem;
+}
+
+[data-gtml="set"][data-formation="superset"] {
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--violet);
+}
+
+[data-gtml="lift"] {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--violet-soft);
+}
+
+[data-gtml="lift"][data-load]::after {
+  content: attr(data-load) " · " attr(data-reps) " reps";
+  flex: 0 0 auto;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+}
+
+[data-gtml="torno"] {
+  color: var(--violet);
+  font-weight: 600;
 }
 
 [data-gtml="exercise"] {
@@ -62,53 +120,111 @@
 [data-gtml="rest"] {
   display: block;
   height: 0;
-  margin: 0.45rem 0;
+  margin: 0.4rem 0;
   border: 0;
   border-top: 1px dashed rgba(72, 50, 168, 0.28);
 }
 
-[data-gtml="rack"] {
+[data-gtml="coach"],
+[data-gtml="spotter"] {
   margin: 0;
-  padding-left: 1.2rem;
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--violet);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--violet-soft);
+  color: var(--muted);
 }
 
-[data-gtml="plate"][data-kg]::before {
-  content: attr(data-kg) " kg  ";
-  font-weight: 650;
+[data-gtml="pr"] {
+  width: fit-content;
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
+  background: var(--violet-soft);
+  color: var(--violet);
+  font-weight: 600;
 }
 
-[data-gtml="superset"] {
+[data-gtml="gains"],
+[data-gtml="intensity"] {
+  width: 100%;
+  max-width: 16rem;
+  height: 0.8rem;
+  accent-color: var(--violet);
+}
+
+[data-gtml="clipboard"] {
   display: grid;
   gap: 0.5rem;
-  padding-left: 0.85rem;
-  border-left: 3px solid var(--violet);
-  border-radius: 2px;
-}
-
-[data-gtml="caffeine"],
-[data-gtml="creatine"],
-[data-gtml="whey-protein"],
-[data-gtml="water-bottle"] {
   margin: 0;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--violet-soft);
 }
 
-[data-gtml="caffeine"]::before,
-[data-gtml="creatine"]::before,
-[data-gtml="whey-protein"]::before,
-[data-gtml="water-bottle"]::before {
-  display: inline-block;
-  margin-right: 0.4rem;
+[data-gtml="cue"] {
+  margin-top: 0.35rem;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 560;
+}
+
+[data-gtml="intake"],
+[data-gtml="choice"],
+[data-gtml="training-note"] {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-inset);
+  color: var(--ink);
+  font: inherit;
+}
+
+[data-gtml="training-note"] {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+[data-gtml="workout-log"] {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow: auto;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-inset);
+  font-family: var(--font-code);
+  font-size: 0.85rem;
+}
+
+[data-gtml="effort"] {
   color: var(--violet);
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
-[data-gtml="caffeine"]::before { content: "Cafeína"; }
-[data-gtml="creatine"]::before { content: "Creatina"; }
-[data-gtml="whey-protein"]::before { content: "Whey"; }
-[data-gtml="water-bottle"]::before { content: "Agua"; }
+[data-gtml="towel"] {
+  color: var(--violet);
+}
+
+[data-gtml="move-code"] {
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  background: var(--violet-soft);
+  font-family: var(--font-code);
+}
+
+[data-gtml="rack-divider"] {
+  width: 100%;
+  margin: 0.4rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+[data-gtml="gym-photo"] {
+  width: auto;
+  max-width: 6rem;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
 
 [data-gtml="shower"] {
   display: flex;
@@ -118,51 +234,4 @@
   padding-top: 0.85rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
-}
-
-[data-gtml="gymbro"] {
-  margin: 0 0 0.5rem;
-  color: var(--violet);
-  font-size: 2rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-
-[data-gtml="coach"] {
-  margin: 0;
-  padding-left: 0.85rem;
-  border-left: 3px solid var(--violet);
-}
-
-[data-gtml="pr"] {
-  padding: 0.05rem 0.35rem;
-  border-radius: 6px;
-  background: var(--violet-soft);
-  color: var(--violet);
-}
-
-[data-gtml="gains"] {
-  width: 12rem;
-  height: 0.8rem;
-  accent-color: var(--violet);
-}
-
-[data-gtml="clipboard"] {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0.85rem;
-  border-radius: var(--radius-sm);
-  background: var(--violet-soft);
-}
-
-[data-gtml="check-in"] {
-  width: 8rem;
-  padding: 0.4rem 0.6rem;
-  border: 0;
-  border-radius: 10px;
-  background: var(--surface);
-  box-shadow: var(--shadow-inset);
-  font: inherit;
-  color: var(--ink);
 }

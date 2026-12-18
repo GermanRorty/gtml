@@ -447,6 +447,7 @@ section.ya-card {
 .chip {
 	height: 14px;
 	min-height: 8px;
+	border-radius: 0.22rem;
 	background: #4832a8;
 }
 
@@ -471,6 +472,7 @@ section.ya-card {
 .ink {
 	width: 8px;
 	height: 8px;
+	border-radius: 0.18rem;
 	background: var(--ink);
 }
 

@@ -1,21 +1,50 @@
+<!-- PENDING-REVIEW -->
 <recepcion>
-  <day routine="leg-day">Miércoles de pierna</day>
-  <torno member="042" to="#floor">Entrar</torno>
+  <headline level="1">Programa de entrenamiento</headline>
+  <torno to="#floor">Entrar en la sala</torno>
 </recepcion>
 
 <floor member="floor">
-  <caffeine mg="150"></caffeine>
+  <day datetime="2026-12-16">Miércoles, 16 de diciembre</day>
 
-  <dumbbell exercise="bulgarian-split-squat" load="12kg" reps="10" sets="4"></dumbbell>
-  <exercise>Empezar serie</exercise>
-  <rest>
+  <muscle-group member="legs">
+    <headline level="2">Pierna</headline>
+    <routine member="leg-day">
+      <headline level="3">Fuerza y control</headline>
+      <rack>
+        <set>
+          <lift equipment="barbell" exercise="sentadilla" load="80 kg" reps="5" sets="4">Sentadilla</lift>
+        </set>
+        <set formation="superset" seconds="90">
+          <lift equipment="dumbbell" exercise="zancada-bulgara" load="12 kg" reps="10">Zancada búlgara</lift>
+          <lift equipment="cable" exercise="pulldown" queue="12-teenagers" load="40 kg" reps="12">Jalón en polea</lift>
+        </set>
+      </rack>
+      <exercise>Empezar serie</exercise>
+      <rest seconds="90">
+      <coach>Rodillas alineadas y movimiento controlado.</coach>
+      <pr>Objetivo: 100 kg</pr>
+      <gains value="70" max="100"></gains>
+    </routine>
+    <spotter>Si subes la carga, pide ayuda.</spotter>
+  </muscle-group>
 
-  <cable exercise="pulldown" queue="12-teenagers" load="40kg" reps="12"></cable>
-  <rest>
+  <clipboard name="intake">
+    <headline level="3">Ingestas</headline>
+    <cue for="creatine">Creatina (g)</cue>
+    <intake id="creatine" name="creatine" kind="number" product="creatine" amount="5" unit="g" min="0" step="1">
+    <cue for="caffeine">Cafeína (mg)</cue>
+    <intake id="caffeine" name="caffeine" kind="number" product="caffeine" amount="150" unit="mg" min="0" step="25">
+    <cue for="whey">Batido (scoops)</cue>
+    <intake id="whey" name="whey" kind="number" product="whey-protein" amount="1" unit="scoop" flavor="vanilla" min="0" step="1">
+    <cue for="water">Agua (L)</cue>
+    <intake id="water" name="water" kind="number" product="water" amount="1.5" unit="L" min="0" step="0.1">
+    <cue for="notes">Notas</cue>
+    <training-note id="notes" name="notes" rows="3" placeholder="¿Cómo fue la sesión?"></training-note>
+  </clipboard>
 
-  <water-bottle liters="1.5"></water-bottle>
-  <whey-protein scoops="1" flavor="vanilla"></whey-protein>
-  <creatine grams="5"></creatine>
+  <gym-photo src="media/logo.png" alt="Logo de GTML" weight="96px">
+  <intensity value="8" min="0" max="10" low="3" high="7" optimum="8"></intensity>
 </floor>
 
 <shower shampoo gel temperature="38">

@@ -1,187 +1,251 @@
 {
   "zones": [
-    { "id": "entrada", "title": "Entrada" },
-    { "id": "sala", "title": "Sala" },
-    { "id": "suplementos", "title": "Suplementos" },
-    { "id": "ducha", "title": "Ducha" },
-    { "id": "texto", "title": "Texto" }
+    { "id": "estructura", "title": "Estructura" },
+    { "id": "agrupacion", "title": "Bloques y listas" },
+    { "id": "texto", "title": "Texto y formato" },
+    { "id": "interaccion", "title": "Navegación y acciones" },
+    { "id": "formularios", "title": "Formularios" },
+    { "id": "datos", "title": "Datos y medios" }
   ],
   "globalAttrs": ["member", "pump", "gainz", "to", "weight", "bulk", "cut", "sweat", "stretch", "lean", "bulky"],
   "tags": {
     "recepcion": {
       "html": "header",
-      "zone": "entrada",
-      "summary": "Cabecera de la página.",
+      "zone": "estructura",
+      "summary": "La cabecera de la página o del sitio.",
       "attrs": [],
-      "example": "<recepcion>\n  <day routine=\"leg-day\">Miércoles</day>\n</recepcion>"
+      "example": "<recepcion>\n  <headline level=\"1\">Plan de entrenamiento</headline>\n  <torno to=\"#floor\">Entrar en la sala</torno>\n</recepcion>"
     },
-    "day": {
-      "html": "p",
-      "zone": "entrada",
-      "summary": "El día de entreno. Si no escribes texto, se usa routine.",
-      "attrs": ["routine"],
-      "example": "<day routine=\"leg-day\">Miércoles de pierna</day>"
-    },
-    "torno": {
-      "html": "a",
-      "zone": "entrada",
-      "summary": "El torno. to es el enlace y member el identificador.",
-      "attrs": ["member", "to"],
-      "example": "<torno member=\"042\" to=\"#floor\">Entrar</torno>"
+    "wayfinding": {
+      "html": "nav",
+      "zone": "estructura",
+      "summary": "Navegación entre zonas o secciones.",
+      "attrs": [],
+      "example": "<wayfinding>\n  <torno to=\"#legs\">Pierna</torno>\n  <torno to=\"#back\">Espalda</torno>\n</wayfinding>"
     },
     "floor": {
       "html": "main",
-      "zone": "sala",
-      "summary": "La sala, entre la recepción y la ducha.",
-      "attrs": [],
-      "example": "<floor>\n  <dumbbell exercise=\"sentadilla\" load=\"80kg\" reps=\"5\"></dumbbell>\n</floor>"
+      "zone": "estructura",
+      "summary": "El contenido principal de la página.",
+      "attrs": ["member"],
+      "example": "<floor member=\"floor\">\n  <muscle-group member=\"legs\">...</muscle-group>\n</floor>"
     },
-    "dumbbell": {
+    "muscle-group": {
+      "html": "section",
+      "zone": "estructura",
+      "summary": "Una sección del entrenamiento, organizada por grupo muscular.",
+      "attrs": ["member"],
+      "example": "<muscle-group member=\"legs\">\n  <headline level=\"2\">Pierna</headline>\n  <routine>...</routine>\n</muscle-group>"
+    },
+    "routine": {
       "html": "article",
-      "zone": "sala",
-      "summary": "Una serie con mancuernas.",
-      "attrs": ["exercise", "load", "reps", "sets"],
-      "example": "<dumbbell exercise=\"sentadilla\" load=\"80kg\" reps=\"5\" sets=\"4\"></dumbbell>"
+      "zone": "estructura",
+      "summary": "Una rutina independiente dentro de un grupo muscular.",
+      "attrs": ["member"],
+      "example": "<routine member=\"leg-day\">\n  <headline level=\"3\">Sentadilla</headline>\n  <rack>...</rack>\n</routine>"
     },
-    "barbell": {
-      "html": "article",
-      "zone": "sala",
-      "summary": "Una serie con barra.",
-      "attrs": ["exercise", "load", "reps", "sets"],
-      "example": "<barbell exercise=\"peso-muerto\" load=\"140kg\" reps=\"3\" sets=\"5\"></barbell>"
-    },
-    "cable": {
-      "html": "article",
-      "zone": "sala",
-      "summary": "La polea. queue es la cola.",
-      "attrs": ["exercise", "load", "reps", "sets", "queue"],
-      "example": "<cable exercise=\"pulldown\" queue=\"12-teenagers\" load=\"40kg\" reps=\"12\"></cable>"
-    },
-    "rack": {
-      "html": "ul",
-      "zone": "sala",
-      "summary": "Una lista. Cada plate es una línea.",
+    "spotter": {
+      "html": "aside",
+      "zone": "estructura",
+      "summary": "Contenido complementario, como una nota del compañero.",
       "attrs": [],
-      "example": "<rack>\n  <plate kg=\"20\">Sentadilla</plate>\n  <plate kg=\"10\">Zancadas</plate>\n</rack>"
-    },
-    "plate": {
-      "html": "li",
-      "zone": "sala",
-      "summary": "Una línea del rack.",
-      "attrs": ["kg"],
-      "example": "<plate kg=\"20\">Sentadilla</plate>"
-    },
-    "superset": {
-      "html": "div",
-      "zone": "sala",
-      "summary": "Dos ejercicios seguidos.",
-      "attrs": [],
-      "example": "<superset>\n  <dumbbell exercise=\"curl\" load=\"12kg\" reps=\"10\"></dumbbell>\n  <dumbbell exercise=\"press\" load=\"14kg\" reps=\"10\"></dumbbell>\n</superset>"
-    },
-    "exercise": {
-      "html": "button",
-      "zone": "sala",
-      "summary": "Un botón.",
-      "attrs": [],
-      "example": "<exercise>Empezar serie</exercise>"
-    },
-    "rest": {
-      "html": "br",
-      "zone": "sala",
-      "summary": "Una pausa. Es vacía: no hace falta cerrarla.",
-      "attrs": [],
-      "example": "<dumbbell exercise=\"curl\" load=\"10kg\" reps=\"12\"></dumbbell>\n<rest>\n<dumbbell exercise=\"press\" load=\"14kg\" reps=\"8\"></dumbbell>"
-    },
-    "creatine": {
-      "html": "p",
-      "zone": "suplementos",
-      "summary": "Creatina.",
-      "attrs": ["grams"],
-      "example": "<creatine grams=\"5\"></creatine>"
-    },
-    "caffeine": {
-      "html": "p",
-      "zone": "suplementos",
-      "summary": "Cafeína.",
-      "attrs": ["mg"],
-      "example": "<caffeine mg=\"150\"></caffeine>"
-    },
-    "whey-protein": {
-      "html": "p",
-      "zone": "suplementos",
-      "summary": "Batido.",
-      "attrs": ["scoops", "flavor"],
-      "example": "<whey-protein scoops=\"1\" flavor=\"vanilla\"></whey-protein>"
-    },
-    "water-bottle": {
-      "html": "p",
-      "zone": "suplementos",
-      "summary": "Botella.",
-      "attrs": ["liters"],
-      "example": "<water-bottle liters=\"1.5\"></water-bottle>"
+      "example": "<spotter>Revisa la técnica antes de subir la carga.</spotter>"
     },
     "shower": {
       "html": "footer",
-      "zone": "ducha",
-      "summary": "El cierre. shampoo y gel, si aparecen, significan sí.",
+      "zone": "estructura",
+      "summary": "El cierre de la página o de una sección.",
       "attrs": ["shampoo", "gel", "temperature"],
       "example": "<shower shampoo gel temperature=\"38\">\n  <towel>La de siempre</towel>\n</shower>"
     },
-    "towel": {
-      "html": "span",
-      "zone": "ducha",
-      "summary": "La toalla.",
+    "rack": {
+      "html": "ul",
+      "zone": "agrupacion",
+      "summary": "Una lista de ejercicios o series sin orden obligatorio.",
       "attrs": [],
-      "example": "<towel>La de siempre</towel>"
+      "example": "<rack>\n  <set><lift exercise=\"sentadilla\">Sentadilla</lift></set>\n  <set><lift exercise=\"prensa\">Prensa</lift></set>\n</rack>"
     },
-    "gymbro": {
+    "circuit": {
+      "html": "ol",
+      "zone": "agrupacion",
+      "summary": "Una secuencia de ejercicios cuyo orden importa.",
+      "attrs": ["rounds"],
+      "example": "<circuit rounds=\"3\">\n  <set><lift exercise=\"remo\">Remo</lift></set>\n  <set><lift exercise=\"press\">Press</lift></set>\n</circuit>"
+    },
+    "set": {
+      "html": "li",
+      "zone": "agrupacion",
+      "summary": "Un elemento de una lista de series. formation puede indicar superset.",
+      "attrs": ["formation", "seconds"],
+      "example": "<rack>\n  <set formation=\"superset\">\n    <lift exercise=\"curl\">Curl</lift>\n    <lift exercise=\"press\">Press</lift>\n  </set>\n</rack>"
+    },
+    "lift": {
+      "html": "div",
+      "zone": "agrupacion",
+      "summary": "Un ejercicio con su equipamiento, carga y repeticiones.",
+      "attrs": ["equipment", "exercise", "load", "reps", "sets", "queue"],
+      "example": "<lift equipment=\"barbell\" exercise=\"sentadilla\" load=\"80kg\" reps=\"5\" sets=\"4\">Sentadilla</lift>"
+    },
+    "headline": {
       "html": "h1",
       "zone": "texto",
-      "summary": "El título.",
-      "attrs": [],
-      "example": "<gymbro>Mi rutina</gymbro>"
+      "summary": "Un encabezado. level=\"1\" a level=\"6\" elige h1 a h6.",
+      "attrs": ["level"],
+      "example": "<headline level=\"1\">Plan de entrenamiento</headline>\n<headline level=\"2\">Pierna</headline>"
+    },
+    "day": {
+      "html": "time",
+      "zone": "texto",
+      "summary": "La fecha o el día de una sesión.",
+      "attrs": ["datetime"],
+      "example": "<day datetime=\"2026-12-16\">Miércoles de pierna</day>"
+    },
+    "log": {
+      "html": "p",
+      "zone": "texto",
+      "summary": "Una nota breve o un párrafo de entrenamiento.",
+      "attrs": ["category"],
+      "example": "<log category=\"note\">Hoy toca cuidar la técnica.</log>"
     },
     "coach": {
       "html": "blockquote",
       "zone": "texto",
-      "summary": "Lo que dice el entrenador.",
+      "summary": "Una indicación o cita del entrenador.",
       "attrs": [],
       "example": "<coach>Rodillas hacia fuera.</coach>"
     },
     "pr": {
       "html": "mark",
       "zone": "texto",
-      "summary": "Una marca.",
+      "summary": "Un récord o dato que quieres destacar.",
       "attrs": [],
-      "example": "<pr>140 kg</pr>"
+      "example": "<pr>Nuevo récord: 140 kg</pr>"
     },
-    "gains": {
-      "html": "progress",
+    "effort": {
+      "html": "strong",
       "zone": "texto",
-      "summary": "Progreso. value y max se quedan como atributos de progress.",
-      "attrs": ["value", "max"],
-      "example": "<gains value=\"70\" max=\"100\"></gains>"
+      "summary": "Un esfuerzo o dato con importancia especial.",
+      "attrs": [],
+      "example": "<effort>Última repetición</effort>"
     },
-    "spot": {
+    "drive": {
+      "html": "em",
+      "zone": "texto",
+      "summary": "Énfasis en una indicación o sensación.",
+      "attrs": [],
+      "example": "<drive>Controla la bajada</drive>"
+    },
+    "towel": {
+      "html": "span",
+      "zone": "texto",
+      "summary": "Un fragmento corto de texto en línea.",
+      "attrs": [],
+      "example": "<towel>La de siempre</towel>"
+    },
+    "rest": {
+      "html": "br",
+      "zone": "texto",
+      "summary": "Un salto de línea o pausa breve; puede escribirse sin cierre.",
+      "attrs": ["seconds"],
+      "example": "Primera serie<rest seconds=\"90\">Segunda serie"
+    },
+    "rack-divider": {
+      "html": "hr",
+      "zone": "texto",
+      "summary": "Una separación temática entre bloques.",
+      "attrs": [],
+      "example": "<log>Calentamiento terminado.</log>\n<rack-divider>\n<log>Empieza la rutina principal.</log>"
+    },
+    "move-code": {
+      "html": "code",
+      "zone": "texto",
+      "summary": "Un nombre técnico o fragmento de código en línea.",
+      "attrs": [],
+      "example": "<log>Prueba el movimiento <move-code>hip-hinge</move-code>.</log>"
+    },
+    "workout-log": {
+      "html": "pre",
+      "zone": "texto",
+      "summary": "Texto preformateado, como una rutina copiada.",
+      "attrs": [],
+      "example": "<workout-log>Sentadilla · 4 × 8\nPrensa · 3 × 12</workout-log>"
+    },
+    "torno": {
       "html": "a",
-      "zone": "texto",
-      "summary": "Un enlace.",
-      "attrs": ["to"],
-      "example": "<spot to=\"#floor\">Ir a la sala</spot>"
+      "zone": "interaccion",
+      "summary": "Un enlace. to indica el destino y member puede identificarlo.",
+      "attrs": ["member", "to"],
+      "example": "<torno member=\"floor-link\" to=\"#floor\">Entrar en la sala</torno>"
+    },
+    "exercise": {
+      "html": "button",
+      "zone": "interaccion",
+      "summary": "Un botón para iniciar o confirmar una acción.",
+      "attrs": ["type", "disabled"],
+      "example": "<exercise type=\"button\">Empezar serie</exercise>"
     },
     "clipboard": {
       "html": "form",
-      "zone": "texto",
-      "summary": "Un formulario.",
-      "attrs": [],
-      "example": "<clipboard>\n  <check-in type=\"number\" name=\"kilos\">\n</clipboard>"
+      "zone": "formularios",
+      "summary": "Un formulario para registrar una sesión o una ingesta.",
+      "attrs": ["name"],
+      "example": "<clipboard name=\"intake\">\n  <cue for=\"creatine\">Creatina (g)</cue>\n  <intake id=\"creatine\" name=\"creatine\" kind=\"number\" amount=\"5\" unit=\"g\">\n</clipboard>"
     },
-    "check-in": {
+    "cue": {
+      "html": "label",
+      "zone": "formularios",
+      "summary": "La etiqueta accesible que nombra un campo.",
+      "attrs": ["for"],
+      "example": "<cue for=\"creatine\">Creatina (g)</cue>"
+    },
+    "intake": {
       "html": "input",
-      "zone": "texto",
-      "summary": "Un campo. type y name se quedan como atributos del input.",
-      "attrs": ["type", "name"],
-      "example": "<check-in type=\"number\" name=\"kilos\">"
+      "zone": "formularios",
+      "summary": "Un campo de entrada. kind usa tipos válidos de input; product distingue la ingesta.",
+      "attrs": ["kind", "name", "product", "amount", "unit", "flavor", "min", "max", "step"],
+      "example": "<intake kind=\"number\" name=\"creatine\" product=\"creatine\" amount=\"5\" unit=\"g\" min=\"0\" step=\"1\">"
+    },
+    "choice": {
+      "html": "select",
+      "zone": "formularios",
+      "summary": "Un selector con opciones.",
+      "attrs": ["name"],
+      "example": "<choice name=\"equipment\">\n  <choice-option value=\"barbell\">Barra</choice-option>\n  <choice-option value=\"dumbbell\">Mancuernas</choice-option>\n</choice>"
+    },
+    "choice-option": {
+      "html": "option",
+      "zone": "formularios",
+      "summary": "Una opción dentro de choice.",
+      "attrs": ["value"],
+      "example": "<choice name=\"equipment\">\n  <choice-option value=\"barbell\">Barra</choice-option>\n</choice>"
+    },
+    "training-note": {
+      "html": "textarea",
+      "zone": "formularios",
+      "summary": "Un campo de texto de varias líneas; rows controla sus filas visibles.",
+      "attrs": ["name", "rows", "placeholder"],
+      "example": "<training-note name=\"notes\" rows=\"3\" placeholder=\"Anota cómo fue la serie\"></training-note>"
+    },
+    "gains": {
+      "html": "progress",
+      "zone": "datos",
+      "summary": "El avance de una meta; value y max indican el progreso.",
+      "attrs": ["value", "max"],
+      "example": "<gains value=\"70\" max=\"100\"></gains>"
+    },
+    "intensity": {
+      "html": "meter",
+      "zone": "datos",
+      "summary": "Una medición dentro de un rango, como el esfuerzo percibido.",
+      "attrs": ["value", "min", "max", "low", "high", "optimum"],
+      "example": "<intensity value=\"8\" min=\"0\" max=\"10\" low=\"3\" high=\"7\" optimum=\"8\"></intensity>"
+    },
+    "gym-photo": {
+      "html": "img",
+      "zone": "datos",
+      "summary": "Una imagen del gimnasio o del ejercicio.",
+      "attrs": ["src", "alt", "weight"],
+      "example": "<gym-photo src=\"media/logo.png\" alt=\"Logo de GTML\" weight=\"96px\">"
     }
   },
   "attrs": {
@@ -189,19 +253,22 @@
     "pump": "id",
     "gainz": "class",
     "to": "href",
-    "routine": "data-routine",
+    "kind": "type",
+    "equipment": "data-equipment",
     "exercise": "data-exercise",
     "load": "data-load",
     "reps": "data-reps",
     "sets": "data-sets",
     "queue": "data-queue",
-    "liters": "data-liters",
-    "grams": "data-grams",
-    "mg": "data-mg",
-    "scoops": "data-scoops",
+    "formation": "data-formation",
+    "seconds": "data-seconds",
+    "rounds": "data-rounds",
+    "category": "data-category",
+    "product": "data-product",
+    "amount": "value",
+    "unit": "data-unit",
     "flavor": "data-flavor",
     "temperature": "data-temperature",
-    "kg": "data-kg",
     "weight": "width",
     "bulk": "padding",
     "cut": "margin",
@@ -215,7 +282,7 @@
     "bulky": "700"
   },
   "styleAttrs": ["width", "height", "color", "padding", "margin", "opacity", "letter-spacing", "font-weight"],
-  "void": ["rest"],
+  "void": ["rest", "rack-divider", "intake", "gym-photo"],
   "aliases": {
     "descanso": "rest"
   }

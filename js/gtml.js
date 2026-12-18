@@ -61,12 +61,20 @@ function convert(node, dict) {
   const canonical = dict.aliases[node.localName] ?? node.localName;
   const entry = dict.tags[canonical];
   let htmlName = entry?.html ?? node.localName;
+  if (canonical === "headline") {
+    const rawLevel = node.getAttribute("level");
+    const level = rawLevel === null || rawLevel === "" ? 1 : Number(rawLevel);
+    htmlName = Number.isInteger(level) && level >= 1 && level <= 6
+      ? `h${level}`
+      : "h1";
+  }
   if (htmlName === "script") htmlName = "span";
 
   const el = document.createElement(htmlName);
   el.setAttribute("data-gtml", canonical);
 
   for (const attr of [...node.attributes]) {
+    if (canonical === "headline" && attr.name === "level") continue;
     applyAttr(el, attr.name, attr.value, dict);
   }
   if (el.localName === "button" && !el.hasAttribute("type")) el.type = "button";
@@ -77,7 +85,6 @@ function convert(node, dict) {
     }
   }
 
-  if (!hasContent(el)) fill(el, canonical);
   return el;
 }
 
@@ -89,43 +96,6 @@ function applyAttr(el, name, value, dict) {
   const styles = new Set(dict.styleAttrs);
   if (styles.has(real)) el.style.setProperty(real, styleValue);
   else el.setAttribute(real, styleValue);
-}
-
-function hasContent(el) {
-  for (const child of el.childNodes) {
-    if (child.nodeType === Node.ELEMENT_NODE) return true;
-    if (child.nodeType === Node.TEXT_NODE && child.data.trim()) return true;
-  }
-  return false;
-}
-
-function fill(el, name) {
-  const setLike = ["dumbbell", "barbell", "cable"];
-  if (setLike.includes(name)) {
-    const text = formatSet(el.dataset);
-    if (text) el.textContent = text;
-    return;
-  }
-  const { liters, grams, mg, scoops, flavor, routine } = el.dataset;
-  if (name === "water-bottle" && liters) el.textContent = `${liters} L`;
-  else if (name === "creatine" && grams) el.textContent = `${grams} g`;
-  else if (name === "caffeine" && mg) el.textContent = `${mg} mg`;
-  else if (name === "whey-protein") {
-    const parts = [];
-    if (scoops) parts.push(scoops === "1" ? "1 scoop" : `${scoops} scoops`);
-    if (flavor) parts.push(flavor);
-    if (parts.length) el.textContent = parts.join(" · ");
-  } else if (name === "day" && routine) el.textContent = routine;
-}
-
-function formatSet(data) {
-  const parts = [];
-  if (data.exercise) parts.push(data.exercise);
-  if (data.load && data.reps) parts.push(`${data.load} × ${data.reps}`);
-  else if (data.load) parts.push(data.load);
-  else if (data.reps) parts.push(`× ${data.reps}`);
-  if (data.sets) parts.push(`${data.sets} series`);
-  return parts.join(" · ");
 }
 
 function pretty(fragment) {

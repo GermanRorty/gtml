@@ -9,7 +9,7 @@ function renderCard(name, tag, map, root) {
   const header = document.createElement("div");
   header.append(
     line("tag-gtml d-inline-flex justify-content-center", `<${name}>`),
-    line("tag-html d-inline-flex justify-content-center", `<${tag.html}>`),
+    line("tag-html d-inline-flex justify-content-center", htmlLabel(name, tag)),
     line("tag-summary", tag.summary),
   );
   if (tag.attrs.length) header.append(line("tag-attrs", tag.attrs.join("  ")));
@@ -67,6 +67,10 @@ function line(className, text) {
   return element;
 }
 
+function htmlLabel(name, tag) {
+  return name === "headline" ? "<h1> … <h6>" : `<${tag.html}>`;
+}
+
 function handleCardExpansion(card, name, tag, root) {
   card.addEventListener("click", (event) => {
     const selectedCard = event.target.closest(".ya-card");
@@ -90,7 +94,7 @@ function renderCardContent(name, tag) {
   panel.className = "ya-card ya-card-default ya-padding";
 
   const title = document.createElement("h2");
-  title.textContent = `<${name}> → <${tag.html}>`;
+  title.textContent = `<${name}> → ${htmlLabel(name, tag)}`;
 
   const summary = document.createElement("p");
   summary.textContent = tag.summary;
