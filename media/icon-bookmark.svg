@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="icon"
+   style="vertical-align: middle; fill: currentcolor; overflow: hidden;" version="1.1"
+   viewBox="0 0 1024 1024" fill="#000000">
+   <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+   <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+   <g id="SVGRepo_iconCarrier">
+      <path
+         d="M282.72 182h392.44v674.5H282.72c-44.08 0-79.86-35.79-79.86-79.86V261.86c0-44.08 35.79-79.86 79.86-79.86z"
+         fill="#d1a1e8"></path>
+      <path
+         d="M743.78 856.5h-68.62V182h68.62c44.08 0 79.86 35.79 79.86 79.86v514.78c0 44.08-35.79 79.86-79.86 79.86z"
+         fill="#7a3875"></path>
+      <path
+         d="M462.77 388.43l-44.05-17.11a55.783 55.783 0 0 0-40.37 0l-44.05 17.11c-9.79 3.8-20.35-3.42-20.35-13.93V182h169.17v192.5c0 10.5-10.55 17.73-20.35 13.93z"
+         fill="#6f4384"></path>
+   </g>
+</svg>

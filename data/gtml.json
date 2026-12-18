@@ -6,7 +6,7 @@
     { "id": "ducha", "title": "Ducha" },
     { "id": "texto", "title": "Texto" }
   ],
-  "globalAttrs": ["member", "pump", "gainz", "to", "weight"],
+  "globalAttrs": ["member", "pump", "gainz", "to", "weight", "bulk", "cut", "sweat", "stretch", "lean", "bulky"],
   "tags": {
     "recepcion": {
       "html": "header",
@@ -202,14 +202,7 @@
     "flavor": "data-flavor",
     "temperature": "data-temperature",
     "kg": "data-kg",
-    "weight": "width"
-  },
-  "styleAttrs": ["width", "height", "color", "padding", "margin"],
-  "void": ["rest"],
-  "aliases": {
-    "descanso": "rest"
-  },
-  "mirror": {
+    "weight": "width",
     "bulk": "padding",
     "cut": "margin",
     "sweat": "opacity",
@@ -217,12 +210,13 @@
     "lean": "font-weight",
     "bulky": "font-weight"
   },
-  "mirrorNotes": {
-    "bulk": "padding",
-    "cut": "margin",
-    "sweat": "opacity",
-    "stretch": "letter-spacing",
-    "lean": "font-weight 300 si el valor va vacío",
-    "bulky": "font-weight 700 si el valor va vacío"
+  "attrDefaults": {
+    "lean": "300",
+    "bulky": "700"
+  },
+  "styleAttrs": ["width", "height", "color", "padding", "margin", "opacity", "letter-spacing", "font-weight"],
+  "void": ["rest"],
+  "aliases": {
+    "descanso": "rest"
   }
 }

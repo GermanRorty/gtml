@@ -8,35 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/ya.css">
-  <style>
-    .specimen {
-      display: grid;
-      grid-template-columns: 13rem minmax(0, 1fr);
-      gap: 0.75rem 1rem;
-      align-items: center;
-      margin: 0 0 0.55rem;
-    }
-    code { font-size: 0.82rem; }
-    .stage {
-      width: 72px;
-      height: 14px;
-      background: #efeafc;
-      border-radius: 3px;
-      box-shadow: inset 0 0 0 1px rgba(72, 50, 168, 0.28);
-      overflow: hidden;
-    }
-    .stage-tall { height: 28px; }
-    .chip { height: 14px; min-height: 8px; background: #4832a8; }
-    .chip-b { background: #b9a6f2; }
-    .stage .ya-grid,
-    .stage .ya-flex { height: 100%; }
-    .stage-tall .chip { height: 6px; min-height: 0; }
-    .ink { width: 8px; height: 8px; background: var(--ink); }
-    @media (max-width: 719px) {
-      .specimen { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/ya-co.css">
+  <link rel="stylesheet" href="css/gmss.css">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="ya-container ya-section-small">
@@ -53,7 +27,7 @@
     <div class="specimen"><code>ya-width-2-3</code><div class="stage"><div class="ya-grid ya-grid-collapse"><div class="ya-width-2-3 chip"></div><div class="ya-width-1-3 chip chip-b"></div></div></div></div>
     <div class="specimen"><code>ya-width-1-4</code><div class="stage"><div class="ya-grid ya-grid-collapse"><div class="ya-width-1-4 chip"></div><div class="ya-width-1-4 chip chip-b"></div><div class="ya-width-1-4 chip"></div><div class="ya-width-1-4 chip chip-b"></div></div></div></div>
     <div class="specimen"><code>ya-width-3-4</code><div class="stage"><div class="ya-grid ya-grid-collapse"><div class="ya-width-3-4 chip"></div><div class="ya-width-1-4 chip chip-b"></div></div></div></div>
-    <div class="specimen"><code>ya-width-expand</code><div class="stage"><div class="ya-flex ya-height-1-1"><div class="chip" style="width:8px"></div><div class="ya-width-expand chip chip-b"></div></div></div></div>
+    <div class="specimen"><code>ya-width-expand</code><div class="stage"><div class="ya-flex ya-height-1-1"><div class="chip chip-width-8"></div><div class="ya-width-expand chip chip-b"></div></div></div></div>
     <div class="specimen"><code>ya-width-1-2@m</code><div class="stage"><div class="ya-grid ya-grid-collapse"><div class="ya-width-1-2@m chip"></div><div class="ya-width-1-2@m chip chip-b"></div></div></div></div>
     <div class="specimen"><code>ya-child-width-1-2</code><div class="stage"><div class="ya-grid ya-grid-collapse ya-child-width-1-2"><div class="chip"></div><div class="chip chip-b"></div></div></div></div>
     <div class="specimen"><code>ya-child-width-1-3</code><div class="stage"><div class="ya-grid ya-grid-collapse ya-child-width-1-3"><div class="chip"></div><div class="chip chip-b"></div><div class="chip"></div></div></div></div>
@@ -63,30 +37,30 @@
     <div class="specimen"><code>ya-grid-small</code><div class="stage"><div class="ya-grid ya-grid-small"><div class="ya-width-1-2 chip"></div><div class="ya-width-1-2 chip chip-b"></div></div></div></div>
     <div class="specimen"><code>ya-grid</code><div class="stage"><div class="ya-grid"><div class="ya-width-1-2 chip"></div><div class="ya-width-1-2 chip chip-b"></div></div></div></div>
     <div class="specimen"><code>ya-grid-medium</code><div class="stage"><div class="ya-grid ya-grid-medium"><div class="ya-width-1-2 chip"></div><div class="ya-width-1-2 chip chip-b"></div></div></div></div>
-    <div class="specimen"><code>ya-flex</code><div class="stage"><div class="ya-flex ya-height-1-1"><div class="chip" style="width:8px"></div><div class="chip chip-b" style="width:8px"></div></div></div></div>
-    <div class="specimen"><code>ya-flex-between</code><div class="stage"><div class="ya-flex ya-flex-between ya-height-1-1"><div class="chip" style="width:8px"></div><div class="chip chip-b" style="width:8px"></div></div></div></div>
-    <div class="specimen"><code>ya-flex-center</code><div class="stage"><div class="ya-flex ya-flex-center ya-height-1-1"><div class="chip" style="width:8px"></div></div></div></div>
+    <div class="specimen"><code>ya-flex</code><div class="stage"><div class="ya-flex ya-height-1-1"><div class="chip chip-width-8"></div><div class="chip chip-b chip-width-8"></div></div></div></div>
+    <div class="specimen"><code>ya-flex-between</code><div class="stage"><div class="ya-flex ya-flex-between ya-height-1-1"><div class="chip chip-width-8"></div><div class="chip chip-b chip-width-8"></div></div></div></div>
+    <div class="specimen"><code>ya-flex-center</code><div class="stage"><div class="ya-flex ya-flex-center ya-height-1-1"><div class="chip chip-width-8"></div></div></div></div>
     <div class="specimen"><code>ya-flex-column</code><div class="stage stage-tall"><div class="ya-flex ya-flex-column ya-height-1-1"><div class="chip"></div><div class="chip chip-b"></div></div></div></div>
-    <div class="specimen"><code>ya-flex-middle</code><div class="stage stage-tall"><div class="ya-flex ya-flex-middle ya-height-1-1"><div class="chip" style="width:8px;height:8px"></div><div class="chip chip-b" style="width:8px;height:4px"></div></div></div></div>
-    <div class="specimen"><code>ya-flex-bottom</code><div class="stage stage-tall"><div class="ya-flex ya-flex-bottom ya-height-1-1"><div class="chip" style="width:8px;height:8px"></div><div class="chip chip-b" style="width:8px;height:4px"></div></div></div></div>
+    <div class="specimen"><code>ya-flex-middle</code><div class="stage stage-tall"><div class="ya-flex ya-flex-middle ya-height-1-1"><div class="chip chip-size-8"></div><div class="chip chip-b chip-size-4"></div></div></div></div>
+    <div class="specimen"><code>ya-flex-bottom</code><div class="stage stage-tall"><div class="ya-flex ya-flex-bottom ya-height-1-1"><div class="chip chip-size-8"></div><div class="chip chip-b chip-size-4"></div></div></div></div>
 
     <h2 class="ya-heading-small">Espacio</h2>
     <div class="specimen"><code>ya-margin</code><div><div class="ink ya-margin"></div><div class="ink"></div></div></div>
     <div class="specimen"><code>ya-margin-small</code><div><div class="ink ya-margin-small"></div><div class="ink"></div></div></div>
     <div class="specimen"><code>ya-margin-top</code><div class="ink ya-margin-top"></div></div>
-    <div class="specimen"><code>ya-padding</code><div class="chip ya-padding" style="width:fit-content;height:auto"><div class="ink"></div></div></div>
-    <div class="specimen"><code>ya-padding-small</code><div class="chip ya-padding-small" style="width:fit-content;height:auto"><div class="ink"></div></div></div>
-    <div class="specimen"><code>ya-divider</code><hr class="ya-divider ya-margin-remove" style="width:72px"></div>
+    <div class="specimen"><code>ya-padding</code><div class="chip chip-fit ya-padding"><div class="ink"></div></div></div>
+    <div class="specimen"><code>ya-padding-small</code><div class="chip chip-fit ya-padding-small"><div class="ink"></div></div></div>
+    <div class="specimen"><code>ya-divider</code><hr class="ya-divider ya-margin-remove specimen-divider"></div>
 
     <h2 class="ya-heading-small">Superficie</h2>
-    <div class="specimen"><code>ya-card</code><div class="ya-card" style="width:28px;height:14px"></div></div>
-    <div class="specimen"><code>ya-card-primary</code><div class="ya-card ya-card-primary" style="width:28px;height:14px"></div></div>
+    <div class="specimen"><code>ya-card</code><div class="ya-card sample-card"></div></div>
+    <div class="specimen"><code>ya-card-primary</code><div class="ya-card ya-card-primary sample-card"></div></div>
     <div class="specimen"><code>ya-button</code><span class="ya-button ya-button-small">Aa</span></div>
     <div class="specimen"><code>ya-button-primary</code><span class="ya-button ya-button-primary ya-button-small">Aa</span></div>
     <div class="specimen"><code>ya-button-text</code><span class="ya-button ya-button-text ya-button-small">Aa</span></div>
     <div class="specimen"><code>ya-label</code><span class="ya-label">Aa</span></div>
-    <div class="specimen"><code>ya-alert</code><span class="ya-alert" style="display:inline-block;padding:2px 6px">Aa</span></div>
-    <div class="specimen"><code>ya-alert-primary</code><span class="ya-alert ya-alert-primary" style="display:inline-block;padding:2px 6px">Aa</span></div>
+    <div class="specimen"><code>ya-alert</code><span class="ya-alert d-inline-block sample-alert">Aa</span></div>
+    <div class="specimen"><code>ya-alert-primary</code><span class="ya-alert ya-alert-primary d-inline-block sample-alert">Aa</span></div>
 
     <h2 class="ya-heading-small">Texto</h2>
     <div class="specimen"><code>ya-text-meta</code><span class="ya-text-meta ya-text-uppercase ya-margin-remove">Meta</span></div>
@@ -99,10 +73,10 @@
     <div class="specimen"><code>ya-heading-small</code><span class="ya-heading-small ya-margin-remove">Aa</span></div>
 
     <h2 class="ya-heading-small">Formulario y listas</h2>
-    <div class="specimen"><code>ya-input</code><input class="ya-input" style="width:72px;padding:2px 4px" value="" readonly></div>
+    <div class="specimen"><code>ya-input</code><input class="ya-input sample-input" value="" readonly></div>
     <div class="specimen"><code>ya-checkbox</code><label class="ya-checkbox"><input type="checkbox" checked disabled> Aa</label></div>
     <div class="specimen"><code>ya-list-disc</code><ul class="ya-list ya-list-disc ya-margin-remove"><li></li></ul></div>
-    <div class="specimen"><code>ya-list-divider</code><ul class="ya-list ya-list-divider ya-margin-remove" style="width:72px;padding:0"><li class="chip" style="height:4px"></li><li class="chip chip-b" style="height:4px"></li></ul></div>
+    <div class="specimen"><code>ya-list-divider</code><ul class="ya-list ya-list-divider ya-margin-remove sample-list-divider"><li class="chip chip-height-4"></li><li class="chip chip-b chip-height-4"></li></ul></div>
     <div class="specimen"><code>ya-description-list</code><dl class="ya-description-list ya-margin-remove"><dt>A</dt><dd>B</dd></dl></div>
     <div class="specimen"><code>ya-nav</code><ul class="ya-nav ya-margin-remove"><li><a href="estilos.html">A</a></li><li><a href="estilos.html">B</a></li></ul></div>
     <div class="specimen"><code>ya-sr</code><span class="ya-sr">Oculto</span><span class="ya-text-muted">No se pinta</span></div>

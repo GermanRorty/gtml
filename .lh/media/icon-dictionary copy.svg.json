@@ -1,0 +1,18 @@
+{
+    "sourceFile": "media/icon-dictionary copy.svg",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1797344891248,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1797344891248,
+            "name": "Commit-0",
+            "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icon\"\n   style=\"vertical-align: middle; fill: currentcolor; overflow: hidden;\" version=\"1.1\"\n   viewBox=\"0 0 1024 1024\" fill=\"#000000\">\n   <g id=\"SVGRepo_bgCarrier\" stroke-width=\"0\"></g>\n   <g id=\"SVGRepo_tracerCarrier\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></g>\n   <g id=\"SVGRepo_iconCarrier\">\n      <path\n         d=\"M443.53 363.51l-240.6 346.18c-38.43 55.29 1.14 130.97 68.47 130.97h481.21c67.33 0 106.9-75.68 68.47-130.97l-240.6-346.18c-33.17-47.73-103.77-47.73-136.94 0z\"\n         fill=\"#d1a1e8\"></path>\n      <path d=\"M395 240h234v301H395z\" fill=\"#d1a1e8\"></path>\n      <path\n         d=\"M353 203m37.5 0l243 0q37.5 0 37.5 37.5l0 0q0 37.5-37.5 37.5l-243 0q-37.5 0-37.5-37.5l0 0q0-37.5 37.5-37.5Z\"\n         fill=\"#d1a1e8\"></path>\n      <path\n         d=\"M765.38 734.32l-129.5-186.33c-2.98-4.29-8.51-5.96-13.38-4.08-19.45 7.53-56.47 14.65-106.8-7.95-40.63-18.25-87.45-11.14-112.24-5.1a11.26 11.26 0 0 0-6.58 4.52L258.62 734.31c-15.46 22.24 0.46 52.68 27.54 52.68h451.69c27.08 0 43-30.44 27.54-52.68z\"\n         fill=\"#6f4384\"></path>\n      <path d=\"M588.5 681.5m-27.5 0a27.5 27.5 0 1 0 55 0 27.5 27.5 0 1 0-55 0Z\" fill=\"#a65ea0\"></path>\n      <path d=\"M529.5 440.5m-63.5 0a63.5 63.5 0 1 0 127 0 63.5 63.5 0 1 0-127 0Z\" fill=\"#a65ea0\"></path>\n      <path d=\"M438.5 610.5m-40.5 0a40.5 40.5 0 1 0 81 0 40.5 40.5 0 1 0-81 0Z\" fill=\"#a65ea0\"></path>\n   </g>\n</svg>"
+        }
+    ]
+}

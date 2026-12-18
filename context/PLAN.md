@@ -41,27 +41,29 @@ Atributos globales en `attrs`:
 - `gainz` → `class`.
 - `to` → `href`.
 - Los de entreno (`routine`, `exercise`, `load`, `reps`, `sets`, `queue`, `liters`, `grams`, `mg`, `scoops`, `flavor`, `temperature`, `kg`) → `data-*`.
+- Los de estilo (`weight`, `bulk`, `cut`, `sweat`, `stretch`, `lean`, `bulky`) → `width`, `padding`, `margin`, `opacity`, `letter-spacing` y `font-weight`; se aplican siempre.
+- `lean` y `bulky` usan `font-weight: 300` y `700` respectivamente cuando el atributo está vacío.
 - `shampoo` y `gel` se quedan como atributos vacíos: presentes significa sí.
 
-`load` son los kilos. `weight` → `width` y entra en `styleAttrs` (`width`, `height`, `color`, `padding`, `margin`), así que `weight="80px"` acaba en `style.width`.
+`load` son los kilos. Los atributos de estilo traducidos también están en `styleAttrs` (`width`, `padding`, `margin`, `opacity`, `letter-spacing`, `font-weight`), así que se aplican como estilos CSS; por ejemplo, `weight="80px"` acaba en `style.width`.
 
 `void`: `["rest"]`. `aliases`: `descanso` → `rest`.
 
-`mirror`, aplicado solo si el playground lo activa: `bulk` → `padding`, `cut` → `margin`, `sweat` → `opacity`, `stretch` → `letter-spacing`, `lean` y `bulky` no caben en un renombre de una sola propiedad; se documentan en la ficha y se aplican en el traductor con un caso corto (`font-weight`). `tempo` no se aliasa: en una máquina sigue siendo el tempo de la serie.
+Los atributos de estilo se traducen siempre: `weight` → `width`, `bulk` → `padding`, `cut` → `margin`, `sweat` → `opacity`, `stretch` → `letter-spacing`, `lean` y `bulky` → `font-weight` (300 y 700 por defecto si el valor está vacío). `tempo` no se aliasa: en una máquina sigue siendo el tempo de la serie.
 
 ## Traductor
 
 En [js/gtml.js](../js/gtml.js), módulo con `await` de `data/gtml.json` y esta API:
 
 - `getMap()` — el JSON ya cargado.
-- `translate(src, options)` — devuelve un `DocumentFragment` y el HTML en texto.
+- `translate(src)` — devuelve un `DocumentFragment` y el HTML en texto.
 
 Pasos de `translate`:
 
 1. Meter `src` en un `<template>` para parsear sin ejecutar scripts.
 2. Reparar vacías: si el nombre está en `void`, sacar los hijos y dejarlos justo después. Así un `<rest>` sin cierre no se traga el resto, y el `/>` no hace falta.
 3. Recorrer el árbol. Resolver alias. Crear la etiqueta `html`. Poner `data-gtml` con el nombre original (`descanso` guarda `rest`).
-4. Atributos: ignorar los que empiezan por `on`. Si el nombre real está en `styleAttrs`, asignar `el.style`. Si no, `setAttribute`. Con el modo espejo, se suma `mirror` a `attrs`.
+4. Atributos: ignorar los que empiezan por `on`. Si el nombre real está en `styleAttrs`, asignar `el.style`, aplicando `attrDefaults` cuando corresponda. Si no, `setAttribute`.
 5. Si el elemento no tiene texto ni hijos, rellenar desde los datos: mancuerna, barra y polea como `sentadilla · 80kg × 5`; botella, creatina, cafeína y whey con su cantidad; `day` con el texto que ya traiga o con `routine`.
 
 [preview.html](../preview.html) pide `pages/page.gtml`, traduce y añade el resultado al `body`. El `body` nace con `visibility: hidden` y pasa a visible al terminar. Si el `fetch` falla, muestra el error y se hace visible, para no quedarse en blanco.
@@ -76,7 +78,7 @@ Pasos de `translate`:
 
 Debajo, el día entero: el texto de `pages/page.gtml`, su preview y su HTML.
 
-El playground es un textarea con ese mismo texto. Cada cambio vuelve a traducir. Un checkbox "modo espejo" pasa `mirror: true`. En estrecho, el texto queda arriba y la preview abajo.
+El playground es un textarea con ese mismo texto. Cada cambio vuelve a traducir y aplica las equivalencias de estilo por defecto. En estrecho, el texto queda arriba y la preview abajo.
 
 ## Comprobación
 
@@ -84,5 +86,5 @@ Con el servidor en marcha, en el navegador:
 
 - `preview.html` muestra el día de pierna ya traducido, sin flash de etiquetas GTML.
 - `index.html` lista las zonas, abre una ficha de `dumbbell` y se ve la serie y el `<article data-gtml="dumbbell">`.
-- El playground refleja una edición, `rest` no se traga lo de después, y `weight` está en el diccionario base, así que `weight="80px"` cambia el ancho siempre. El checkbox solo añade bulk, cut, sweat, stretch, lean y bulky.
+- El playground refleja una edición, `rest` no se traga lo de después, y `weight="80px"` cambia el ancho. Comprueba también `bulk="1rem"`, `cut="1rem"`, `sweat="0.5"`, `stretch="2px"`, y los valores por defecto de `lean` y `bulky`.
 - Una etiqueta desconocida se conserva y se ve en el HTML resultante.

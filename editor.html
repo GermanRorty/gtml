@@ -8,11 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/ya.css">
+  <link rel="stylesheet" href="css/ya-co.css">
+  <link rel="stylesheet" href="css/gmss.css">
   <link rel="stylesheet" href="css/preview.css">
-  <style>
-    .ya-height-viewport .ya-textarea { min-height: 0; height: 100%; resize: none; }
-  </style>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="ya-height-viewport ya-flex ya-flex-column">
   <header class="ya-flex ya-flex-between ya-flex-middle ya-padding-small">
@@ -21,10 +20,6 @@
       · <a class="ya-link" href="index.html">Cheat sheet</a>
       · <a class="ya-link" href="estilos.html">Estilos</a>
     </div>
-    <label class="ya-checkbox">
-      <input id="mirror" type="checkbox">
-      Modo espejo
-    </label>
   </header>
   <div class="ya-grid ya-grid-small ya-flex-1 ya-height-1-1 ya-padding-small ya-padding-remove-top">
     <div class="ya-width-1-2@m ya-flex ya-flex-column">
@@ -33,41 +28,6 @@
     </div>
     <div id="preview" class="ya-card ya-card-default ya-padding ya-width-1-2@m ya-overflow-auto" aria-label="Vista traducida"></div>
   </div>
-  <script type="module">
-    import { translate } from "./js/gtml.js";
-
-    const src = document.querySelector("#src");
-    const preview = document.querySelector("#preview");
-    const mirror = document.querySelector("#mirror");
-
-    try {
-      const response = await fetch("./pages/page.gtml");
-      if (!response.ok) throw new Error("No se pudo cargar pages/page.gtml");
-      src.value = (await response.text()).trim();
-    } catch (error) {
-      src.value = "<gymbro>Mi rutina</gymbro>";
-      showError(error.message);
-    }
-
-    const render = () => {
-      try {
-        const { fragment } = translate(src.value, { mirror: mirror.checked });
-        preview.replaceChildren(fragment);
-      } catch (error) {
-        showError(error.message);
-      }
-    };
-
-    function showError(message) {
-      const note = document.createElement("p");
-      note.className = "ya-alert";
-      note.textContent = message;
-      preview.replaceChildren(note);
-    }
-
-    src.addEventListener("input", render);
-    mirror.addEventListener("change", render);
-    render();
-  </script>
+  <script type="module" src="./js/editor.js"></script>
 </body>
 </html>

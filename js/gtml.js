@@ -1,25 +1,30 @@
 // PENDING-REVIEW
-let map = null;
-let loadError = null;
-try {
-  const response = await fetch(new URL("../data/gtml.json", import.meta.url));
-  if (!response.ok) throw new Error("No se pudo cargar data/gtml.json");
-  map = await response.json();
-} catch (error) {
-  loadError = error instanceof Error ? error : new Error("No se pudo cargar data/gtml.json");
-}
-
 const HTML_VOID = new Set([
   "area", "base", "br", "col", "embed", "hr", "img", "input",
   "link", "meta", "source", "track", "wbr",
 ]);
+
+let map = null;
+let loadError = null;
+
+async function loadMap() {
+  try {
+    const response = await fetch(new URL("../data/gtml.json", import.meta.url));
+    if (!response.ok) throw new Error("No se pudo cargar data/gtml.json");
+    map = await response.json();
+  } catch (error) {
+    loadError = error instanceof Error
+      ? error
+      : new Error("No se pudo cargar data/gtml.json");
+  }
+}
 
 export function getMap() {
   if (!map) throw loadError ?? new Error("El diccionario no está cargado");
   return map;
 }
 
-export function translate(src, { mirror = false } = {}) {
+export function translate(src) {
   if (!map) throw loadError ?? new Error("El diccionario no está cargado");
   const tpl = document.createElement("template");
   tpl.innerHTML = src ?? "";
@@ -27,7 +32,7 @@ export function translate(src, { mirror = false } = {}) {
 
   const fragment = document.createDocumentFragment();
   for (const child of [...tpl.content.childNodes]) {
-    fragment.append(convert(child, map, mirror));
+    fragment.append(convert(child, map));
   }
   return { fragment, html: pretty(fragment) };
 }
@@ -47,7 +52,7 @@ function isVoid(name, dict) {
   return dict.void.includes(canonical);
 }
 
-function convert(node, dict, mirror) {
+function convert(node, dict) {
   if (node.nodeType === Node.TEXT_NODE || node.nodeType === Node.COMMENT_NODE) {
     return node.cloneNode(true);
   }
@@ -62,13 +67,13 @@ function convert(node, dict, mirror) {
   el.setAttribute("data-gtml", canonical);
 
   for (const attr of [...node.attributes]) {
-    applyAttr(el, attr.name, attr.value, dict, mirror);
+    applyAttr(el, attr.name, attr.value, dict);
   }
   if (el.localName === "button" && !el.hasAttribute("type")) el.type = "button";
 
   if (!isVoid(canonical, dict)) {
     for (const child of [...node.childNodes]) {
-      el.append(convert(child, dict, mirror));
+      el.append(convert(child, dict));
     }
   }
 
@@ -76,26 +81,14 @@ function convert(node, dict, mirror) {
   return el;
 }
 
-function applyAttr(el, name, value, dict, mirror) {
+function applyAttr(el, name, value, dict) {
   if (name.startsWith("on")) return;
 
-  if (mirror && name === "lean") {
-    el.style.setProperty("font-weight", value || "300");
-    return;
-  }
-  if (mirror && name === "bulky") {
-    el.style.setProperty("font-weight", value || "700");
-    return;
-  }
-
-  const table = mirror ? { ...dict.attrs, ...dict.mirror } : dict.attrs;
-  const real = table[name] ?? name;
+  const real = dict.attrs[name] ?? name;
+  const styleValue = value === "" ? (dict.attrDefaults?.[name] ?? value) : value;
   const styles = new Set(dict.styleAttrs);
-  if (mirror) {
-    for (const target of Object.values(dict.mirror)) styles.add(target);
-  }
-  if (styles.has(real)) el.style.setProperty(real, value);
-  else el.setAttribute(real, value);
+  if (styles.has(real)) el.style.setProperty(real, styleValue);
+  else el.setAttribute(real, styleValue);
 }
 
 function hasContent(el) {
@@ -180,3 +173,5 @@ function escapeText(value) {
 function escapeAttr(value) {
   return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
 }
+
+await loadMap();

@@ -1,196 +1,84 @@
 <!-- PENDING-REVIEW -->
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GTML</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/ya.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/ya-co.css">
+  <link rel="stylesheet" href="css/gmss.css">
   <link rel="stylesheet" href="css/preview.css">
-  <style>
-    details.ya-card > summary {
-      display: grid;
-      grid-template-columns: 11rem 6rem 1fr;
-      gap: 0.35rem 0.8rem;
-      align-items: baseline;
-    }
-    .tag-name, .tag-html, .tag-attrs { font-weight: 560; }
-    .tag-html { color: var(--violet); }
-    .tag-summary, .tag-alias { color: var(--muted); font-weight: 400; grid-column: 1 / -1; }
-    .tag-attrs { grid-column: 1 / -1; font-size: 0.85rem; }
-    @media (max-width: 719px) {
-      details.ya-card > summary { grid-template-columns: 1fr; }
-      .tag-summary, .tag-attrs, .tag-alias { grid-column: auto; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
-  <header class="ya-container ya-section-small">
-    <p class="ya-text-meta ya-text-uppercase ya-text-primary">Gym Text Markup Language</p>
-    <h1 class="ya-heading-xlarge">GTML</h1>
-    <p class="ya-text-muted ya-margin-small">Etiquetas de gimnasio que se traducen a HTML. Los kilos van en <code>load</code>. <code>weight</code> es el ancho.</p>
-    <p class="ya-margin-remove"><a class="ya-link" href="preview.html">Ver el día de pierna traducido</a> · <a class="ya-link" href="editor.html">Editor</a> · <a class="ya-link" href="estilos.html">Estilos</a></p>
+  <header class="site-header d-flex justify-content-between align-items-center">
+    <div>
+      <p class="ya-text-meta ya-text-uppercase ya-text-primary">Gym Text Markup Language</p>
+      <!-- <h1 class="ya-heading-xlarge">GTML</h1> -->
+      <img src="media/logo.png" alt="GTML" class="ya-width-1-4">
+    </div>
+    <nav class="site-nav d-flex gap-2">
+      <div class="site-nav-group d-flex gap-2">
+        <div class="d-flex justify-content-center align-items-center">
+          <a class="icon-link d-inline-flex" href="index.html" title="Diccionario">
+            <img src="media/icon-dictionary.svg" alt="Diccionario">
+          </a>
+        </div>
+        <div class="d-flex justify-content-center align-items-center">
+          <a class="icon-link d-inline-flex" href="estilos.html" title="Estilos">
+            <img src="media/icon-brush.svg" alt="Estilos">
+          </a>
+        </div>
+      </div>
+      <div class="site-nav-editor d-flex justify-content-center align-items-center">
+        <a class="icon-link d-inline-flex" href="editor.html" title="Editor">
+          <img src="media/icon-lab.svg" alt="Editor">
+        </a>
+      </div>
+      <div class="site-nav-preview d-flex justify-content-center align-items-center gap-3">
+        <a class="icon-link d-inline-flex" href="preview.html" title="Ver el día de pierna traducido">
+          <img src="media/icon-autoplay.svg" alt="Ver el día de pierna traducido">
+        </a>
+      </div>
+    </nav>
   </header>
-  <main class="ya-container">
-    <div id="zones"></div>
-    <section>
-      <h2 class="ya-heading-small">Atributos de cualquier etiqueta</h2>
-      <dl id="globals" class="ya-description-list"></dl>
-    </section>
-    <section>
-      <h2 class="ya-heading-small">Modo espejo</h2>
-      <p class="ya-text-muted">Estos atributos solo se aplican si el playground tiene el modo espejo activo. <code>weight</code> no está aquí: cambia el ancho siempre.</p>
-      <dl id="mirror" class="ya-description-list"></dl>
-    </section>
-    <section>
-      <h2 class="ya-heading-small">Día entero</h2>
-      <div class="ya-grid ya-grid-small">
-        <pre id="day-src" class="ya-pre ya-width-1-2@m"></pre>
-        <div class="ya-grid ya-grid-small ya-width-1-2@m">
-          <div id="day-preview" class="ya-card ya-card-default ya-padding ya-width-1-1"></div>
-          <pre id="day-html" class="ya-pre ya-width-1-1"></pre>
-          <button type="button" id="day-copy" class="ya-button">Copiar HTML</button>
-        </div>
+  <div id="home-view">
+    <main class="d-flex">
+      <div class="side-container index-container">
+        <nav aria-label="Índice de contenidos">
+          <ul class="list-unstyled d-grid gap-2 index-list"></ul>
+        </nav>
       </div>
-    </section>
-    <section class="ya-margin-medium">
-      <h2 class="ya-heading-small">Playground</h2>
-      <div class="ya-grid ya-grid-small">
-        <div class="ya-width-1-2@m">
-          <label class="ya-form-label" for="src">GTML</label>
-          <textarea id="src" class="ya-textarea ya-font-mono" spellcheck="false"></textarea>
-          <label class="ya-checkbox ya-margin-small ya-margin-top">
-            <input id="mirror-toggle" type="checkbox">
-            Modo espejo
-          </label>
-        </div>
-        <div class="ya-grid ya-grid-small ya-width-1-2@m">
-          <div id="play-preview" class="ya-card ya-card-default ya-padding ya-width-1-1"></div>
-          <pre id="play-html" class="ya-pre ya-width-1-1"></pre>
-        </div>
+      <div class="catalog-content">
+        <section id="catalog-layout">
+          <div id="zones"></div>
+          <aside id="catalog-aside" class="d-flex flex-column gap-2">
+            <section id="global-attrs" class="ya-card ya-card-default ya-padding-small" hidden>
+              <h2 class="ya-heading-small">Atributos generales</h2>
+              <dl id="globals" class="ya-description-list"></dl>
+            </section>
+            <div id="visor-container"></div>
+          </aside>
+        </section>
       </div>
-    </section>
-  </main>
-  <script type="module">
-    import { getMap, translate } from "./js/gtml.js";
-
-    const map = getMap();
-    const zones = document.querySelector("#zones");
-    const pageResponse = await fetch("./pages/page.gtml");
-    if (!pageResponse.ok) throw new Error("No se pudo cargar pages/page.gtml");
-    const pageSrc = await pageResponse.text();
-
-    for (const zone of map.zones) {
-      const section = document.createElement("section");
-      const heading = document.createElement("h2");
-      heading.className = "ya-heading-small";
-      heading.textContent = zone.title;
-      section.append(heading);
-      for (const [name, tag] of Object.entries(map.tags)) {
-        if (tag.zone === zone.id) section.append(renderCard(name, tag));
-      }
-      zones.append(section);
-    }
-
-    const globals = document.querySelector("#globals");
-    for (const name of map.globalAttrs) {
-      addPair(globals, name, map.attrs[name]);
-    }
-    const mirrorList = document.querySelector("#mirror");
-    for (const [name, note] of Object.entries(map.mirrorNotes)) {
-      addPair(mirrorList, name, note);
-    }
-
-    const dayPreview = document.querySelector("#day-preview");
-    const dayHtml = document.querySelector("#day-html");
-    document.querySelector("#day-src").textContent = pageSrc.trim();
-    paint(pageSrc, false, dayPreview, dayHtml);
-    document.querySelector("#day-copy").addEventListener("click", () => copyText(dayHtml.textContent));
-
-    const src = document.querySelector("#src");
-    const playPreview = document.querySelector("#play-preview");
-    const playHtml = document.querySelector("#play-html");
-    const mirrorToggle = document.querySelector("#mirror-toggle");
-    src.value = pageSrc.trim();
-    const renderPlay = () => paint(src.value, mirrorToggle.checked, playPreview, playHtml);
-    src.addEventListener("input", renderPlay);
-    mirrorToggle.addEventListener("change", renderPlay);
-    renderPlay();
-
-    function renderCard(name, tag) {
-      const details = document.createElement("details");
-      details.className = "ya-card ya-card-default ya-margin-small";
-      const summary = document.createElement("summary");
-      summary.append(
-        line("tag-name", name),
-        line("tag-html", tag.html),
-        line("tag-summary", tag.summary),
-      );
-      if (tag.attrs.length) summary.append(line("tag-attrs", tag.attrs.join("  ")));
-      const aliases = Object.entries(map.aliases)
-        .filter(([, target]) => target === name)
-        .map(([alias]) => alias);
-      if (aliases.length) summary.append(line("tag-alias", `También ${aliases.join(", ")}`));
-
-      const body = document.createElement("div");
-      body.className = "ya-card-body ya-grid ya-grid-small";
-      details.append(summary, body);
-      details.addEventListener("toggle", () => {
-        if (!details.open || body.childElementCount) return;
-        body.append(renderExample(tag));
-      });
-      return details;
-    }
-
-    function renderExample(tag) {
-      const source = document.createElement("pre");
-      source.className = "ya-pre ya-width-1-1";
-      source.textContent = tag.example;
-      const preview = document.createElement("div");
-      preview.className = "ya-card ya-card-default ya-padding ya-width-1-1";
-      const html = document.createElement("pre");
-      html.className = "ya-pre ya-width-1-1";
-      const { fragment, html: text } = translate(tag.example);
-      preview.append(fragment);
-      html.textContent = text;
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "ya-button";
-      button.textContent = "Copiar HTML";
-      button.addEventListener("click", () => copyText(text));
-      const wrap = document.createElement("div");
-      wrap.className = "ya-grid ya-grid-small";
-      wrap.append(source, preview, html, button);
-      return wrap;
-    }
-
-    function paint(source, mirror, preview, html) {
-      const result = translate(source, { mirror });
-      preview.replaceChildren(result.fragment);
-      html.textContent = result.html;
-    }
-
-    function addPair(list, name, value) {
-      const term = document.createElement("dt");
-      term.textContent = name;
-      const detail = document.createElement("dd");
-      detail.textContent = value;
-      list.append(term, detail);
-    }
-
-    function line(className, text) {
-      const span = document.createElement("span");
-      span.className = className;
-      span.textContent = text;
-      return span;
-    }
-
-    async function copyText(text) {
-      await navigator.clipboard.writeText(text);
-    }
-  </script>
+    </main>
+    <footer class="ya-section-small">
+      <div id="scroller-resetter" class="back-to-top d-flex justify-content-center align-items-center">
+        <a href="javascript:void(0)" class="ya-button">
+          <img src="media/icon-weight.svg" alt="Volver al inicio">
+        </a>
+      </div>
+    </footer>
+  </div>
+  <main id="spa-view" hidden></main>
+  <script type="module" src="./js/main.js"></script>
 </body>
+
 </html>

@@ -8,29 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/ya.css">
+  <link rel="stylesheet" href="css/ya-co.css">
+  <link rel="stylesheet" href="css/gmss.css">
+  <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/preview.css">
-  <style>
-    body { visibility: hidden; }
-    body.ready { visibility: visible; }
-  </style>
 </head>
 <body class="ya-container-small ya-section">
-  <script type="module">
-    import { translate } from "./js/gtml.js";
-
-    try {
-      const response = await fetch("./pages/page.gtml");
-      if (!response.ok) throw new Error("No se pudo cargar pages/page.gtml");
-      const src = await response.text();
-      document.body.append(translate(src).fragment);
-    } catch (error) {
-      const message = document.createElement("p");
-      message.className = "ya-alert";
-      message.textContent = error.message;
-      document.body.append(message);
-    }
-    document.body.classList.add("ready");
-  </script>
+  <main id="preview-root"></main>
+  <script type="module" src="./js/preview.js"></script>
 </body>
 </html>
