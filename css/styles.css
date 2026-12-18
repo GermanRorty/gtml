@@ -20,14 +20,86 @@ section.ya-card {
 }
 
 .site-nav-group {
+	display: flex;
+	align-items: stretch;
+	gap: 0;
 	border-radius: 7px;
 	background: #fff;
+	box-shadow:
+		0 4px 12px rgba(36, 29, 72, 0.14),
+		0 1px 3px rgba(36, 29, 72, 0.08);
+}
+
+.site-nav-group > div {
+	flex: 1 1 3.75rem;
+	min-width: 0;
+}
+
+.site-nav-group > div .icon-link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 3.4rem;
+	padding: 0.2rem 0.3rem;
+	border-radius: 0;
+}
+
+.site-nav-group > div:first-of-type .icon-link {
+	border-radius: 7px 0 0 7px;
+}
+
+.site-nav-group > div:last-of-type .icon-link {
+	border-radius: 0 7px 7px 0;
+}
+
+.site-nav-divider {
+	align-self: stretch;
+	flex: 0 0 1px;
+	width: 1px;
+	margin: 0;
+	background: rgba(72, 50, 168, 0.2);
+}
+
+.site-nav-group .icon-link {
+	border-radius: 0.65rem;
+	transition:
+		transform 140ms ease,
+		background-color 140ms ease,
+		box-shadow 140ms ease;
+}
+
+.site-nav-group .icon-link:hover {
+	background: var(--violet-soft);
+}
+
+.site-nav-group .icon-link:active {
+	transform: translateY(1px);
+	background: #e4e0ef;
+	box-shadow:
+		inset 2px 2px 5px rgba(72, 50, 168, 0.16),
+		inset -1px -1px 3px rgba(255, 255, 255, 0.9);
 }
 
 .site-nav-editor,
 .site-nav-preview {
 	border-radius: 7px;
 	background: #6d3030;
+}
+
+.site-nav-editor {
+	background: #17213f;
+	box-shadow:
+		3px 3px 8px rgba(23, 33, 63, 0.24),
+		-2px -2px 6px rgba(255, 255, 255, 0.65);
+	transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.site-nav-editor:hover {
+	background: #24345e;
+	box-shadow:
+		4px 4px 10px rgba(23, 33, 63, 0.28),
+		-2px -2px 6px rgba(255, 255, 255, 0.65);
 }
 
 .site-nav-preview {
@@ -277,7 +349,8 @@ section.ya-card {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: flex-start;
-	gap: 0.55rem;
+	column-gap: 1.1rem;
+	row-gap: 0.95rem;
 }
 
 .tag-html {
@@ -875,6 +948,9 @@ section.ya-card {
 	--top: var(--paper);
 	--bottom: var(--paper);
 	background: linear-gradient(to bottom, var(--top) 0%, var(--bottom) 100%);
+	box-shadow:
+		0 5px 14px rgba(36, 29, 72, 0.2),
+		0 1px 3px rgba(36, 29, 72, 0.1);
 }
 #scroller-resetter a.charging-to-top {
 	animation: charging-to-top 2s linear forwards;
