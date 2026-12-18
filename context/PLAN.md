@@ -27,6 +27,8 @@ flowchart TD
 
 Cada etiqueta lleva `html`, `zone`, `summary`, `attrs` y `example`. El traductor usa `html` y aplica además la regla numérica de `headline`; la cheat sheet usa el resto. `headline` tiene `h1` como destino por defecto, pero `level="1"`–`"6"` selecciona dinámicamente de `h1` a `h6`.
 
+`attrDescriptions` define en lenguaje natural qué significa cada atributo. Las tarjetas muestran de forma compacta la equivalencia GTML → HTML; el signo `?` revela la explicación al pasar el cursor o al pulsarlo, sin abrir la ficha de la etiqueta.
+
 Las zonas usan categorías de HTML y no ubicaciones físicas del gimnasio:
 
 - Estructura: `recepcion` → `header`, `wayfinding` → `nav`, `floor` → `main`, `muscle-group` → `section`, `routine` → `article`, `spotter` → `aside`, `shower` → `footer`.
