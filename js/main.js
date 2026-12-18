@@ -37,13 +37,14 @@ function openWelcomeEnvelope() {
 
   const revealNote = () => {
     WELCOME_NOTE.hidden = false;
+    WELCOME_DIALOG.classList.add("has-welcome-note");
     requestAnimationFrame(() => {
       WELCOME_NOTE.classList.add("is-visible");
       WELCOME_CONTINUE.focus();
     });
   };
 
-  const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 480;
+  const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 620;
   window.setTimeout(revealNote, delay);
 }
 
@@ -55,6 +56,7 @@ function initializeWelcome() {
   }
 
   WELCOME_DIALOG.showModal();
+  WELCOME_DIALOG.focus({ preventScroll: true });
   WELCOME_ENVELOPE.addEventListener("click", openWelcomeEnvelope);
   WELCOME_CONTINUE.addEventListener("click", dismissWelcome);
   WELCOME_DIALOG.addEventListener("cancel", (event) => {
