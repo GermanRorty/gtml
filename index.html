@@ -79,6 +79,28 @@
     </footer>
   </div>
   <main id="spa-view" hidden></main>
+  <dialog id="welcome-overlay" class="welcome-overlay" aria-label="Mensaje de bienvenida">
+    <section class="welcome-dialog">
+      <button id="welcome-envelope" class="welcome-envelope" type="button" aria-label="Abrir el sobre" autofocus>
+        <span class="welcome-envelope-back" aria-hidden="true"></span>
+        <span class="welcome-envelope-letter" aria-hidden="true"></span>
+        <span class="welcome-envelope-front" aria-hidden="true"></span>
+        <span class="welcome-envelope-flap" aria-hidden="true"></span>
+        <span class="welcome-envelope-seal" aria-hidden="true">GT</span>
+        <span class="welcome-envelope-hint">Tienes una nota · pulsa para abrir</span>
+      </button>
+      <div id="welcome-note" class="welcome-note" hidden>
+        <p class="welcome-kicker">Un detalle para ti</p>
+        <h1 id="welcome-title" class="ya-heading-medium">Antes de entrar…</h1>
+        <div id="welcome-message" class="welcome-message">
+          <p>El café lo tenemos cubierto, el diseño gráfico a medias, así que espero que con esto cubramos las dos que faltan: diseño y gimnasio.</p>
+          <p>Con toda tu trayectoria, no puedes permitirte depender de una librería de estilos ajena. Así que ha llegado el momento de estrenar la tuya propia. Nada de UIkit: suena mucho mejor YAco.</p>
+          <p>Y como con la taza no vas a poder jugar durante la cena, aquí tienes algo con lo que entretenerte mientras tanto.</p>
+        </div>
+        <button id="welcome-continue" class="ya-button ya-button-primary" type="button">Entrar al gimnasio</button>
+      </div>
+    </section>
+  </dialog>
   <script type="module" src="./js/main.js"></script>
 </body>
 

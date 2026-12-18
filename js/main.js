@@ -11,8 +11,57 @@ const ROUTES = {
 const HOME_VIEW = document.querySelector("#home-view");
 const SPA_VIEW = document.querySelector("#spa-view");
 const HOME_TITLE = document.title;
+const WELCOME_STORAGE_KEY = "gtml-welcome-dismissed-v1";
+const WELCOME_DIALOG = document.querySelector("#welcome-overlay");
+const WELCOME_ENVELOPE = document.querySelector("#welcome-envelope");
+const WELCOME_NOTE = document.querySelector("#welcome-note");
+const WELCOME_CONTINUE = document.querySelector("#welcome-continue");
 let activeRoute = "home";
 let requestId = 0;
+
+function dismissWelcome() {
+  WELCOME_DIALOG.close();
+
+  try {
+    window.localStorage.setItem(WELCOME_STORAGE_KEY, "true");
+  } catch {
+    // Keep the welcome usable when browser storage is disabled.
+  }
+}
+
+function openWelcomeEnvelope() {
+  if (WELCOME_ENVELOPE.disabled) return;
+
+  WELCOME_ENVELOPE.disabled = true;
+  WELCOME_ENVELOPE.classList.add("is-open");
+
+  const revealNote = () => {
+    WELCOME_NOTE.hidden = false;
+    requestAnimationFrame(() => {
+      WELCOME_NOTE.classList.add("is-visible");
+      WELCOME_CONTINUE.focus();
+    });
+  };
+
+  const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 480;
+  window.setTimeout(revealNote, delay);
+}
+
+function initializeWelcome() {
+  try {
+    if (window.localStorage.getItem(WELCOME_STORAGE_KEY) === "true") return;
+  } catch {
+    // Show the welcome if browser storage is disabled.
+  }
+
+  WELCOME_DIALOG.showModal();
+  WELCOME_ENVELOPE.addEventListener("click", openWelcomeEnvelope);
+  WELCOME_CONTINUE.addEventListener("click", dismissWelcome);
+  WELCOME_DIALOG.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    dismissWelcome();
+  });
+}
 
 function handleDocumentClick(event) {
   if (
@@ -156,6 +205,7 @@ async function navigate(route, pushHistory) {
 }
 
 function startApp() {
+  initializeWelcome();
   initializeCatalog();
   document.addEventListener("click", handleDocumentClick);
   window.addEventListener("popstate", syncFromLocation);
